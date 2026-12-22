@@ -6,8 +6,8 @@ The member site for Threshold, a dawn practice for people aged 50 to 75. Members
 
 | Part | Where it runs | Files |
 | --- | --- | --- |
-| Member site | GitHub Pages (static, no build) | `index.html`, `config.js`, `assets/` |
-| Team view | GitHub Pages, at `/admin` | `admin.html` |
+| Member site | Vercel (static, no build) | `index.html`, `config.js`, `assets/` |
+| Team view | Vercel, at `/admin` | `admin.html` |
 | Backend | Supabase Edge Function `api`, project `threshold` (Mumbai) | `supabase/functions/api/` |
 | Database | Supabase Postgres, same project | `supabase/migrations/` |
 
@@ -24,7 +24,7 @@ Airmeet trusts its links, not our sign-in, so the per-member link is what keeps 
 
 ## Deploying
 
-**Site:** GitHub Pages, set in Settings > Pages to deploy from the `main` branch, folder `/ (root)`. The address is https://harshbhatt-toi.github.io/threshold/. Every push to `main` redeploys. `.nojekyll` tells Pages to serve the files as they are. On a free GitHub plan, Pages needs this repository to be public.
+**Site:** import this repository on vercel.com/new. Framework preset: Other. No build command, no environment variables. Every push to `main` redeploys.
 
 **Backend:** with the Supabase CLI, `supabase functions deploy api --project-ref ypqaqnnsztmzuyfaihov --no-verify-jwt`. The function uses the project's own URL and service key, which Supabase provides; members authenticate with the backend's own session tokens instead of Supabase JWTs.
 
