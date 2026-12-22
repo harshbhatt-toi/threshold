@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Threshold team view</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Gilda Display";src:url(assets/fonts/gilda-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light;--m:#8A2200;--c:#F5E1BE;--pe:#E6C2A2;--bg:#F3E1C1;--ink:#5A1600;--soft:#8E4A2F;--line:#8A2200;--faint:rgba(138,34,0,.22);--tint:#EDD3AC;--ok:#2F5D2A;--warn:#A11200;
+--serif:"Gilda Display",Georgia,serif;--sans:"Bricolage Grotesque",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.5 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
+h1{font-size:30px}h2{font-size:28px;margin-bottom:4px}
+a{color:inherit}p{margin:0 0 10px}
+.bar{background:var(--m);color:var(--c);padding:14px max(3vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.bar h1{font-size:26px}.bar .sp{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:15px;color:var(--pe)}
+.wrap{padding:24px max(3vw,16px) 64px;max-width:1440px;margin:0 auto}
+.btn{font:400 15px/1.2 var(--sans);min-height:40px;padding:8px 16px;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.fill{background:var(--m);border-color:var(--m);color:var(--c)}.btn.cream{background:var(--c);border-color:var(--c);color:var(--m)}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.bar :focus-visible{outline-color:var(--c)}
+input,select{font:300 15px var(--sans);min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink)}
+.totals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.totals div{background:var(--bg);padding:14px 16px}
+.totals b{display:block;font:400 38px/1 var(--serif);margin:4px 0}
+.totals span{font-size:14px;color:var(--soft)}
+.sec{margin-top:36px}
+.sec>header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
+.sec>header p{margin:0;color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:400;color:var(--soft);font-size:13px;letter-spacing:.06em;padding:10px 10px 8px;border-bottom:1px solid var(--faint);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--faint);vertical-align:top}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--tint)}
+.pill{display:inline-block;padding:2px 8px;border:1px solid var(--line);font-size:13px;font-weight:400;white-space:nowrap}
+.pill.member{background:var(--m);color:var(--c);border-color:var(--m)}.pill.blocked,.pill.ended{border-color:var(--warn);color:var(--warn)}
+.pill.live,.pill.open{background:var(--m);color:var(--c);border-color:var(--m)}.pill.ended-s{color:var(--soft);border-color:var(--faint)}
+.sub{display:block;color:var(--soft);font-size:13px}
+.act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:280px}
+.act select{max-width:220px}.act input{width:70px}
+.pool{display:grid;gap:12px;margin-top:12px}
+.pool .r{display:grid;grid-template-columns:170px minmax(0,1fr) 80px;gap:12px;align-items:center}
+.meter{height:12px;border:1px solid var(--line)}.meter i{display:block;height:100%;background:var(--m)}
+.feed{list-style:none;padding:0;margin:0;max-height:420px;overflow:auto}
+.feed li{padding:8px 0;border-bottom:1px solid var(--faint);font-size:15px;display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px}
+.feed li.none{display:block;color:var(--soft)}
+.feed time{color:var(--soft);font-variant-numeric:tabular-nums}
+.demo{display:grid;gap:8px;margin-top:12px}
+.demo .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.demo .r input[type=text]{width:220px}
+.gate{max-width:460px;margin:12vh auto;padding:32px;border:1px solid var(--line)}
+.gate h1{font-size:40px;margin-bottom:10px}.gate input{width:100%;margin:14px 0 8px}
+.err{color:var(--warn);font-weight:400;min-height:1.5em}
+.note{border:1px solid var(--line);background:var(--tint);padding:12px 14px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#3A0E00;color:#F5E1BE;padding:12px 18px;font-size:15px;display:none;max-width:calc(100vw - 32px)}
+.toast.show{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:12px}
+.tools>div{flex:1 1 320px;border:1px solid var(--faint);padding:16px}
+.tools h3{font-size:22px;margin-bottom:6px}
+@media(max-width:1000px){.totals{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:560px){.totals{grid-template-columns:repeat(2,minmax(0,1fr))}.pool .r{grid-template-columns:1fr 60px}.pool .meter{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header class="bar"><h1>Threshold team view</h1><div class="sp"><span id="clock"></span><span id="synced"></span><a href="./" class="btn cream">Member site</a><button class="btn" id="lock" hidden>Lock</button></div></header>
+
+<div class="gate" id="gate" hidden>
+  <h1>Team view</h1>
+  <p>For the Threshold team. Enter the admin key to see members, sessions and payments.</p>
+  <form id="gateForm"><label for="key">Admin key</label><input id="key" type="password" autocomplete="current-password"><div class="err" id="gateErr" role="alert"></div><button class="btn fill" type="submit">Open the team view</button></form>
+</div>
+
+<main class="wrap" id="app" hidden>
+  <div class="totals" id="totals"></div>
+
+  <section class="sec"><header><h2>Today's sessions</h2><p>Who has entered each one so far. India time.</p></header><div class="scroll"><table id="today"></table></div></section>
+
+  <section class="sec"><header><h2>Members</h2><p>Change a member's situation to show each screen in the demo. The member's page updates within a minute, or straight away when they switch back to it.</p></header><div class="scroll"><table id="members"></table></div></section>
+
+  <div class="two">
+    <section class="sec"><header><h2>Airmeet passes</h2><p>Each member gets their own attendee link the first time they enter.</p></header><div class="pool" id="pool"></div></section>
+    <section class="sec"><header><h2>Demo sessions</h2><p>Extra sessions that play a recorded class in Airmeet.</p></header>
+      <div class="demo" id="demo"></div>
+      <div class="demo"><div class="r"><button class="btn" id="addDemo">Add a demo session</button><button class="btn fill" id="saveDemo">Save demo sessions</button></div></div>
+      <p class="note" style="margin-top:12px">Each one also needs a matching pre-recorded session in the Airmeet event at the same time.</p>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="sec"><header><h2>Payments</h2><p>Simulated: no money moved.</p></header><div class="scroll"><table id="payments"></table></div></section>
+    <section class="sec"><header><h2>Questions from members</h2></header><ul class="feed" id="questions"></ul></section>
+  </div>
+
+  <section class="sec"><header><h2>Activity</h2><p>The latest 60 events.</p></header><ul class="feed" id="activity"></ul></section>
+
+  <section class="sec"><header><h2>Tools</h2></header>
+    <div class="tools">
+      <div><h3>Nightly access check</h3><p>Runs what happens at 12:05 am: pauses the Airmeet pass of anyone whose trial or membership has run out, and opens it again for anyone who has paid. With an Airmeet API key it would also block them in Airmeet.</p><button class="btn fill" id="nightly">Run it now</button></div>
+      <div><h3>Reset demo data</h3><p>Removes every member, payment, question and activity, and frees all Airmeet passes. Settings, prices and demo sessions stay.</p><label for="resetWord" class="sub">Type RESET to confirm</label><div class="act"><input id="resetWord" type="text" style="width:120px" autocomplete="off"><button class="btn" id="reset">Reset demo data</button></div></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script>
+{
+const API = String(window.THRESHOLD_API || '').replace(/\/$/, '');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = o => new Intl.DateTimeFormat('en-IN', Object.assign({timeZone: 'Asia/Kolkata'}, o));
+const fTime = fmt({hour: 'numeric', minute: '2-digit'}), fDay = fmt({day: 'numeric', month: 'short'}), fFull = fmt({weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', second: '2-digit'});
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const sessionLabel = id => { const m = /^(demo-)?(dawn|sunday|gita)-(\d{4})(\d{2})(\d{2})(?:-(\d{2})(\d{2}))?$/.exec(id || ''); if (!m) return esc(id);
+  const t = m[6] ? fTime.format(Date.parse(`${m[3]}-${m[4]}-${m[5]}T${m[6]}:${m[7]}:00+05:30`)) : ''; return `${KIND[m[2]]}${m[1] ? ' demo' : ''}, ${+m[5]} ${MON[+m[4] - 1]}${t ? ', ' + t : ''}`; };
+const dayOf = k => fDay.format(Date.parse(k + 'T12:00:00+05:30'));
+const rupees = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const PRODUCT = {subscription: 'Membership', 'gita-21': 'The Gita in 21 days', 'journey-vrindavan': 'Journey to Vrindavan'};
+const OFFER = {dawn: 'Dawn Practice', sunday: 'Sunday Circle', 'gita-21': 'The Gita in 21 days'};
+const KIND = {dawn: 'Dawn Practice', sunday: 'Sunday Circle', gita: 'The Gita in 21 days'};
+
+let KEY = '';
+try { KEY = sessionStorage.getItem('threshold.admin') || ''; } catch (e) {}
+let D = null, offset = 0, editingDemo = false, demoRows = [];
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3600); }
+async function api(path, body) {
+  let r;
+  try { r = await fetch(API + path, {method: body ? 'POST' : 'GET', headers: {'content-type': 'application/json', 'x-admin-key': KEY}, body: body ? JSON.stringify(body) : undefined}); }
+  catch (e) { throw Object.assign(new Error('network'), {code: 'network'}); }
+  let data = {}; try { data = await r.json(); } catch (e) {}
+  if (r.status === 403 && data.error === 'not_admin') { lock('That key is not right.'); throw Object.assign(new Error('not_admin'), {code: 'not_admin', handled: true}); }
+  if (!r.ok) throw Object.assign(new Error(data.error || 'server'), {code: data.error || 'server'});
+  return data;
+}
+function lock(msg) {
+  KEY = ''; try { sessionStorage.removeItem('threshold.admin'); } catch (e) {}
+  $('app').hidden = true; $('gate').hidden = false; $('lock').hidden = true; $('gateErr').textContent = msg || '';
+  setTimeout(() => $('key').focus(), 30);
+}
+
+const STATUS = {trial: 'In trial', member: 'Member', 'trial ended': 'Trial ended', blocked: 'Paused'};
+const SST = {upcoming: 'Upcoming', open: 'Waiting room open', live: 'Live', replay: 'Replay', ended: 'Ended'};
+const ACTIONS = [
+  ['', 'Choose a change…'], ['set-trial-day', 'Set trial day to…'], ['mark-paid', 'Mark paid for 30 days'], ['end-membership', 'End membership'],
+  ['use-free-sunday', 'Use their free Sunday'], ['reset-free-sunday', 'Give back their free Sunday'],
+  ['add-purchase:gita-21', 'Add The Gita in 21 days'], ['remove-purchase:gita-21', 'Remove The Gita in 21 days'],
+  ['add-purchase:journey-vrindavan', 'Add the journey reservation'], ['remove-purchase:journey-vrindavan', 'Remove the journey reservation'],
+  ['seed-streak', 'Set streak to…'], ['block', 'Pause access'], ['unblock', 'Resume access'], ['sign-out-everywhere', 'Sign out on every device'], ['delete', 'Delete member']
+];
+const NEEDS = {'set-trial-day': [1, 16, 'Day'], 'seed-streak': [0, 30, 'Days']};
+
+function rTotals() {
+  const t = D.totals;
+  const cell = (n, l) => `<div><span>${l}</span><b>${n}</b></div>`;
+  $('totals').innerHTML = cell(t.members, 'Members') + cell(t.trial, 'In trial') + cell(t.paying, 'Paying members') + cell(t.ended, 'Trial ended') + cell(rupees(t.revenue), 'Paid in, simulated') + cell(t.enteredToday, 'Entered a session today');
+}
+function rToday() {
+  const rows = D.todaySessions.map(s => `<tr class="${s.status === 'live' || s.status === 'open' ? 'hl' : ''}"><td class="num">${fTime.format(s.startsAt)} to ${fTime.format(s.endsAt)}</td><td>${KIND[s.kind]}${s.demo ? ', demo' : ''}<span class="sub">${esc(s.title)}</span></td><td><span class="pill ${s.status === 'ended' ? 'ended-s' : s.status}">${SST[s.status]}</span></td><td class="num">${s.entered}</td></tr>`).join('');
+  $('today').innerHTML = `<thead><tr><th>Time</th><th>Session</th><th>Now</th><th>Entered</th></tr></thead><tbody>${rows || '<tr><td colspan="4">No sessions today.</td></tr>'}</tbody>`;
+}
+function plan(m) {
+  if (m.status === 'member') return `Paid until ${dayOf(m.paidUntil)}`;
+  if (m.trialDay == null) return '';
+  return m.trialDay > 14 ? `Trial day ${m.trialDay}, over` : `Trial day ${m.trialDay} of 14<span class="sub">${m.daysLeft} left</span>`;
+}
+function rMembers() {
+  const rows = D.members.map(m => {
+    const extras = [m.purchases.includes('gita-21') ? 'Gita' : '', m.purchases.includes('journey-vrindavan') ? 'Journey' : '', m.freeSundayOn ? `Free Sunday used ${dayOf(m.freeSundayOn)}` : ''].filter(Boolean).join(', ');
+    const passes = m.links.map(l => `${OFFER[l.offering]}: ${esc(l.attendee)}${l.blocked ? ' (paused)' : ''}`).join('<br>') || '<span class="sub">None yet</span>';
+    return `<tr><td>${esc(m.name || 'No name yet')}<span class="sub">${esc(m.phone)}</span></td>
+      <td><span class="pill ${m.status === 'member' ? 'member' : m.status === 'blocked' ? 'blocked' : m.status === 'trial ended' ? 'ended' : ''}">${STATUS[m.status]}</span></td>
+      <td>${plan(m)}</td><td class="num">${m.streak}<span class="sub">${m.mornings} in all</span></td><td>${extras || '<span class="sub">None</span>'}</td><td class="num">${rupees(m.paid)}</td><td>${passes}</td>
+      <td><div class="act" data-member="${m.id}"><select aria-label="Change for ${esc(m.name || m.phone)}">${ACTIONS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select><input type="number" aria-label="Value" hidden><button class="btn" data-apply>Apply</button></div></td></tr>`;
+  }).join('');
+  $('members').innerHTML = `<thead><tr><th>Member</th><th>Status</th><th>Plan</th><th>Streak</th><th>Added</th><th>Paid</th><th>Airmeet passes</th><th>Change</th></tr></thead><tbody>${rows || '<tr><td colspan="8">No members yet. Sign in on the member site to make one.</td></tr>'}</tbody>`;
+}
+function rPool() {
+  $('pool').innerHTML = D.pool.map(p => `<div class="r"><span>${OFFER[p.offering]}</span><div class="meter" role="img" aria-label="${p.used} of ${p.total} used"><i style="width:${p.total ? p.used / p.total * 100 : 0}%"></i></div><span class="num">${p.used} of ${p.total}</span></div>`).join('');
+}
+function rDemo() {
+  if (editingDemo) return;
+  demoRows = D.settings.demoSessions.map(d => Object.assign({}, d));
+  drawDemo();
+}
+function drawDemo() {
+  $('demo').innerHTML = demoRows.length ? demoRows.map((d, i) => `<div class="r" data-i="${i}">
+    <select data-f="offering" aria-label="Offering">${Object.entries(OFFER).map(([v, l]) => `<option value="${v}" ${d.offering === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <input type="date" data-f="date" value="${esc(d.date)}" aria-label="Date"><input type="time" data-f="start" value="${esc(d.start)}" aria-label="Start, India time">
+    <input type="number" data-f="minutes" value="${esc(d.minutes)}" min="5" max="180" style="width:80px" aria-label="Minutes"><input type="text" data-f="title" value="${esc(d.title || '')}" placeholder="Title" aria-label="Title">
+    <button class="btn" data-remove="${i}">Remove</button></div>`).join('') : '<p class="sub">No demo sessions.</p>';
+}
+function rPayments() {
+  $('payments').innerHTML = `<thead><tr><th>When</th><th>Who</th><th>For</th><th>Amount</th><th>Method</th></tr></thead><tbody>${D.payments.map(p => `<tr><td class="num">${fFull.format(Date.parse(p.created_at))}</td><td>${esc(p.who)}</td><td>${PRODUCT[p.product] || esc(p.product)}<span class="sub">${esc(p.reference)}</span></td><td class="num">${rupees(p.amount)}</td><td>${p.method === 'card' ? 'Card' : 'UPI'}</td></tr>`).join('') || '<tr><td colspan="5">No payments yet.</td></tr>'}</tbody>`;
+}
+const EVENT = {joined: 'joined and started a free trial', signed_in: 'signed in', entered: 'entered', paid: 'paid', question: 'sent a question', unblocked: "had an Airmeet pass opened again", no_link_left: 'could not enter: no Airmeet pass left', nightly: 'Nightly access check ran', reset: 'Demo data was reset'};
+function describe(a) {
+  const d = a.detail || {}, who = esc(a.who || d.name || '');
+  if (a.kind === 'entered') return `${who} entered ${sessionLabel(d.session)} as ${esc(d.attendee)}${d.status === 'replay' ? ', replay' : ''}`;
+  if (a.kind === 'paid') return `${who} paid ${rupees(d.amount)} for ${PRODUCT[d.product] || esc(d.product)} by ${d.method === 'card' ? 'card' : 'UPI'}`;
+  if (a.kind === 'nightly') return `Nightly access check ran: ${d.blocked} paused, ${d.unblocked} opened again`;
+  if (a.kind === 'signed_in' && d.signedOutElsewhere) return `${who} signed in and was signed out on another device`;
+  if (a.kind.startsWith('admin:')) return `Team: ${esc(a.kind.slice(6).replace(/-/g, ' '))}${d.value != null ? ' ' + esc(d.value) : ''}${d.name ? ' for ' + esc(d.name) : ''}`;
+  return EVENT[a.kind] ? (a.kind === 'nightly' || a.kind === 'reset' ? EVENT[a.kind] : `${who} ${EVENT[a.kind]}`) : `${who} ${esc(a.kind)}`;
+}
+function rFeeds() {
+  $('activity').innerHTML = D.activity.map(a => `<li><time>${fTime.format(Date.parse(a.at))}</time><span>${describe(a)}</span></li>`).join('') || '<li class="none">Nothing yet.</li>';
+  $('questions').innerHTML = D.questions.map(q => `<li><time>${fTime.format(Date.parse(q.created_at))}</time><span>${esc(q.text)}<span class="sub">${esc(q.who)}, ${sessionLabel(q.session_id)}</span></span></li>`).join('') || '<li class="none">No questions yet.</li>';
+}
+function renderAll() { rTotals(); rToday(); rMembers(); rPool(); rDemo(); rPayments(); rFeeds(); }
+
+let busy = false;
+async function refresh(force) {
+  if (busy) return;
+  // Don't redraw a table under someone who is choosing a change.
+  if (!force && document.activeElement && document.activeElement.closest('#members .act, #demo, #resetWord')) return;
+  busy = true;
+  try {
+    D = await api('/admin/overview');
+    offset = D.now - Date.now();
+    $('gate').hidden = true; $('app').hidden = false; $('lock').hidden = false;
+    renderAll();
+    $('synced').textContent = 'Updated ' + fTime.format(Date.now() + offset);
+  } catch (e) { if (!e.handled) $('synced').textContent = "Couldn't reach the backend. Retrying."; }
+  finally { busy = false; }
+}
+
+$('gateForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  KEY = $('key').value.trim();
+  if (!KEY) { $('gateErr').textContent = 'Enter the admin key.'; return; }
+  try { sessionStorage.setItem('threshold.admin', KEY); } catch (err) {}
+  $('gateErr').textContent = '';
+  await refresh(true);
+});
+$('lock').addEventListener('click', () => lock(''));
+document.addEventListener('change', e => {
+  const act = e.target.closest('.act[data-member]');
+  if (act && e.target.tagName === 'SELECT') {
+    const need = NEEDS[e.target.value], inp = act.querySelector('input');
+    inp.hidden = !need;
+    if (need) { inp.min = need[0]; inp.max = need[1]; inp.value = e.target.value === 'set-trial-day' ? 14 : 5; inp.setAttribute('aria-label', need[2]); inp.focus(); }
+  }
+  const dr = e.target.closest('#demo .r');
+  if (dr) { editingDemo = true; const d = demoRows[+dr.dataset.i]; d[e.target.dataset.f] = e.target.dataset.f === 'minutes' ? +e.target.value : e.target.value; }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  if (b.dataset.apply !== undefined) {
+    const act = b.closest('.act'), sel = act.querySelector('select').value;
+    if (!sel) { toast('Choose a change first.'); return; }
+    const [action, val] = sel.split(':'), inp = act.querySelector('input');
+    const value = val ?? (NEEDS[action] ? Number(inp.value) : undefined);
+    if (action === 'delete') {
+      const m = D.members.find(x => x.id === act.dataset.member);
+      if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Click again to delete'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Apply'; }, 4000); return; }
+      toast(`Deleting ${m?.name || 'member'}…`);
+    }
+    b.setAttribute('aria-disabled', 'true');
+    try { await api('/admin/member', {memberId: act.dataset.member, action, value}); toast('Done.'); }
+    catch (err) { if (!err.handled) toast('That did not work: ' + err.code); }
+    document.activeElement?.blur(); await refresh(true);
+  } else if (b.dataset.remove !== undefined) { editingDemo = true; demoRows.splice(+b.dataset.remove, 1); drawDemo(); }
+  else if (b.id === 'addDemo') {
+    editingDemo = true;
+    const t = new Date(Date.now() + offset + 330 * 60000 + 10 * 60000);
+    demoRows.push({offering: 'dawn', date: t.toISOString().slice(0, 10), start: t.toISOString().slice(11, 16), minutes: 30, title: 'Dawn Practice demo'});
+    drawDemo();
+  } else if (b.id === 'saveDemo') {
+    b.setAttribute('aria-disabled', 'true');
+    try { await api('/admin/demo-sessions', {sessions: demoRows}); editingDemo = false; toast('Demo sessions saved.'); }
+    catch (err) { if (!err.handled) toast('That did not work: ' + err.code); }
+    b.removeAttribute('aria-disabled'); document.activeElement?.blur(); await refresh(true);
+  } else if (b.id === 'nightly') {
+    b.setAttribute('aria-disabled', 'true');
+    try { const r = await api('/admin/nightly', {}); toast(`${r.blocked} paused, ${r.unblocked} opened again.`); } catch (err) { if (!err.handled) toast('That did not work: ' + err.code); }
+    b.removeAttribute('aria-disabled'); await refresh(true);
+  } else if (b.id === 'reset') {
+    if ($('resetWord').value.trim() !== 'RESET') { toast('Type RESET first.'); $('resetWord').focus(); return; }
+    b.setAttribute('aria-disabled', 'true');
+    try { await api('/admin/reset', {confirm: 'RESET'}); $('resetWord').value = ''; toast('Demo data reset.'); } catch (err) { if (!err.handled) toast('That did not work: ' + err.code); }
+    b.removeAttribute('aria-disabled'); document.activeElement?.blur(); await refresh(true);
+  }
+});
+setInterval(() => { $('clock').textContent = fFull.format(Date.now() + offset) + ', India time'; }, 1000);
+setInterval(() => { if (KEY && document.visibilityState === 'visible') refresh(false); }, 10000);
+if (KEY) refresh(true); else lock('');
+}
+</script>
+</body>
+</html>

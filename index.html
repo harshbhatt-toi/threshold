@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threshold by Deorhi</title>
+<meta name="description" content="Threshold by Deorhi: a dawn practice for the years after fifty. Live yoga, breath, an insight and meditation every morning, and a Sunday Circle each week.">
+<meta name="theme-color" content="#8A2200">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Gilda Display";src:url(assets/fonts/gilda-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Noto Sans Devanagari";src:url(assets/fonts/deva-400.woff2) format("woff2");font-weight:300 400;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:swap}
+@font-face{font-family:"Noto Sans Devanagari";src:url(assets/fonts/deva-500.woff2) format("woff2");font-weight:500;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:swap}
+/* Deorhi.com system: maroon panels, cream ground, light serif titles, light grotesque text, square corners, hairline borders */
+:root{color-scheme:light dark;--m:#8A2200;--c:#F5E1BE;--pe:#E6C2A2;--gl:rgba(245,225,190,.42);
+--bg:light-dark(#F3E1C1,#1E0A04);--ink:light-dark(#8A2200,#F5E1BE);--soft:light-dark(#8E4A2F,#D9B999);
+--line:light-dark(#8A2200,rgba(245,225,190,.38));--faint:light-dark(rgba(138,34,0,.3),rgba(245,225,190,.2));--tint:light-dark(#EDD3AC,#2B1007);
+--serif:"Gilda Display","Noto Sans Devanagari",Georgia,serif;--sans:"Bricolage Grotesque","Noto Sans Devanagari",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 18px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.005em;margin:0}
+h2{font-size:clamp(36px,4vw,48px)}h3{font-size:clamp(26px,2.4vw,30px)}p{margin:0 0 12px}img{max-width:100%;display:block}a{color:inherit}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.lab{font-size:14px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}.soft{color:var(--soft)}.fine{font-size:15px}
+.mz{background:var(--m);color:var(--c)}.mz .lab,.mz .fine{color:var(--pe)}
+.btn{font:400 17px/1.2 var(--sans);min-height:52px;padding:10px 26px;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;text-align:center}
+.btn.fill{background:var(--m);border-color:var(--m);color:var(--c)}.btn.cream{background:var(--c);border-color:var(--c);color:var(--m)}.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.mz :focus-visible,.hero :focus-visible{outline-color:var(--c)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arch" viewBox="0 0 39 64"><path fill="currentColor" d="M10.54 62.35C7.64 61.61 5.97 57.76 5.83 51.51V51.32L5.66 14C5.66 13.73 5.66 13.46 5.67 13.19C5.7 12.6 5.76 11.98 5.87 11.24C5.9 11.04 5.93 10.84 5.98 10.63C6.47 8.03 7.5 5.91 9.1 4.15C9.52 3.71 10.17 3.12 10.64 2.75L10.93 2.58C11.24 2.38 11.62 2.18 12.13 1.94L12.37 1.83V0L11.83 .18C8.51 1.3 6.14 2.73 4.36 4.67C3.73 5.36 3.21 6.06 2.8 6.77L2.69 6.96C2.11 7.95 1.62 9.01 1.21 10.14H1.19L1.01 10.68C.95 10.85.9 11.03.85 11.2L.84 11.24C.63 11.89.49 12.53.38 13.13C.35 13.24.33 13.35.32 13.46C.3 13.57.28 13.69.25 13.82C.18 14.26.13 14.7.09 15.13C.06 15.4.04 15.69.03 15.99V16.09C.02 16.14.02 16.18.02 16.23C.01 16.34 0 16.43 0 16.51L.02 63.17H5.86V63.15H13.72L10.54 62.35Z"/><path fill="currentColor" d="M38.14 16.23C38.13 16.19 38.13 16.14 38.13 16.09V15.97C38.12 15.68 38.1 15.41 38.07 15.14C38.03 14.71 37.97 14.26 37.9 13.79C37.88 13.68 37.86 13.58 37.84 13.47C37.82 13.36 37.8 13.24 37.78 13.13C37.67 12.57 37.53 11.91 37.32 11.26L37.31 11.2C37.26 11.03 37.21 10.85 37.15 10.68L37.08 10.49L37.07 10.38L37.03 10.34L36.96 10.14H36.94C36.55 9.02 36.05 7.94 35.44 6.91L35.36 6.77C34.94 6.06 34.42 5.36 33.79 4.67C32.02 2.73 29.65 1.3 26.33.18L25.79 0V1.83L26.02 1.94C26.37 2.1 26.82 2.32 27.24 2.59L27.48 2.73C27.98 3.12 28.63 3.7 29.05 4.15C30.66 5.91 31.68 8.03 32.18 10.64C32.22 10.84 32.25 11.04 32.28 11.25C32.39 11.95 32.45 12.6 32.48 13.21C32.49 13.46 32.5 13.73 32.5 14L32.32 50.87V51.51C32.19 57.76 30.52 61.61 27.62 62.35L26.79 62.56L25.96 62.35C23.05 61.61 21.38 57.75 21.25 51.47L21.12 33.87L21.08 27.14C21.07 26.87 21.08 26.6 21.09 26.32C21.1 26.21 21.1 26.09 21.11 25.96C21.12 25.9 21.12 25.84 21.13 25.77C21.15 25.52 21.18 25.25 21.21 24.97C21.22 24.94 21.22 24.9 21.22 24.87C21.24 24.71 21.26 24.55 21.29 24.38C21.32 24.18 21.35 23.98 21.39 23.77C21.89 21.16 22.91 19.04 24.52 17.29C24.95 16.83 25.6 16.25 26.06 15.89L26.35 15.72C26.74 15.46 27.2 15.24 27.55 15.08L27.79 14.97V13.13L27.25 13.32C23.93 14.44 21.55 15.86 19.78 17.8H19.77C19.16 18.49 18.64 19.19 18.21 19.91L18.1 20.1C17.53 21.09 17.04 22.15 16.63 23.28H16.61L16.43 23.81C16.36 23.98 16.31 24.16 16.26 24.33L16.25 24.38C16.06 25.03 15.9 25.66 15.79 26.27L15.74 26.57C15.72 26.69 15.7 26.81 15.67 26.92L15.65 27.03C15.59 27.45 15.54 27.86 15.51 28.27C15.48 28.54 15.46 28.83 15.45 29.13V29.19L15.44 29.23C15.43 29.29 15.43 29.33 15.44 29.34C15.42 29.44 15.41 29.54 15.42 29.64L15.43 63.17H21.28V63.15H32.29V63.17H38.14L38.15 16.51C38.16 16.43 38.15 16.34 38.14 16.23Z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L3 21l4.4-1.1A9.2 9.2 0 1 0 12 2.8z" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M9.1 7.4c-.3 0-.7.1-1 .4-.3.4-1 1-1 2.4s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.6-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1c-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5z"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+</svg>
+
+<style>
+.top{position:absolute;inset:0 0 auto;z-index:20;color:var(--c);padding:22px max(5vw,16px)}
+.top .in{display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:32px;width:auto}
+.brand span{font:22px/1 var(--serif);padding-left:14px;border-left:1px solid var(--gl)}
+.top nav{display:flex;gap:28px;margin-left:auto;align-items:center}
+.top nav a,.navbtn{font:400 14px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:inherit;background:none;border:0;cursor:pointer;padding:14px 0}
+.top nav a:hover,.navbtn:hover{text-decoration:underline;text-underline-offset:6px}
+.top .mnav{display:none;gap:28px;margin-left:auto}
+body.signed .top #nav{display:none}body.signed .top .mnav{display:flex}
+.mnav a[aria-current=page]{text-decoration:underline;text-underline-offset:8px}
+body.in-member .top{position:static;background:var(--m)}
+@media(max-width:860px){#nav a{display:none}.top .in{flex-wrap:wrap;row-gap:6px}.top .mnav{width:100%;justify-content:space-between;gap:8px;border-top:1px solid var(--gl);margin-bottom:-10px}}
+</style>
+<header class="top"><div class="in">
+  <a class="brand" href="#" data-go="landing" aria-label="Threshold by Deorhi, home"><img src="assets/deorhi-wordmark.png" alt=""><span>Threshold</span></a>
+  <nav id="nav" aria-label="Sections"><a href="#rhythms">The practice</a><a href="#hour">Dawn Practice</a><a href="#price">Membership</a><a href="#faq">Questions</a><button class="navbtn" data-go="signin">Sign in</button></nav>
+  <nav class="mnav" id="mnav" aria-label="Your Threshold"><a href="#home" data-v="home">Home</a><a href="#sessions" data-v="sessions">Sessions</a><a href="#explore" data-v="explore">Explore</a><a href="#profile" data-v="profile">Profile</a></nav>
+</div></header>
+
+<main id="landing">
+
+<style>
+.hero{position:relative;min-height:max(640px,min(100svh,920px));display:grid;color:var(--c);background:#2A1206;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,8,2,.62),rgba(26,8,2,.12) 32%,rgba(26,8,2,.3) 58%,rgba(26,8,2,.86))}
+.hg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,68fr) minmax(0,32fr);grid-template-rows:1fr auto minmax(150px,.42fr)}
+.hg .c2{border-left:1px solid var(--gl);border-bottom:1px solid var(--gl)}
+.hl{align-self:end;padding:0 32px 36px max(5vw,16px)}
+.hero h1{font-size:clamp(46px,5.4vw,76px);line-height:1.12}
+.hc{border-left:1px solid var(--gl);padding:32px max(5vw,16px) 36px clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:14px;align-self:stretch;justify-content:end}
+.hc .btn{width:100%}
+.hb{border-top:1px solid var(--gl);padding:26px 32px 40px max(5vw,16px);font-size:clamp(19px,1.7vw,22px);max-width:40em}
+.hf{border-top:1px solid var(--gl);border-left:1px solid var(--gl);padding:26px max(5vw,16px) 40px clamp(24px,3vw,44px);color:var(--pe);font-size:16px}
+@media(max-width:900px){.hero::after{background:linear-gradient(180deg,rgba(26,8,2,.62),rgba(26,8,2,.2) 26%,rgba(26,8,2,.72) 52%,rgba(26,8,2,.92))}.hg{grid-template-columns:1fr;grid-template-rows:1fr auto auto auto auto}.hg .c1{display:none}.hg .c2{border:0}
+ .hl{padding-bottom:24px}.hb{order:3;padding-bottom:8px}.hc{order:4;border:0;padding:16px max(5vw,16px) 8px}.hf{order:5;border:0;padding:4px max(5vw,16px) 96px}}
+</style>
+<section class="hero" aria-labelledby="heroTitle">
+  <img src="assets/hero.jpg" alt="A man raises a lit lamp at sunrise on the steps of a lake ringed by temples">
+  <div class="hg">
+    <div class="c1"></div><div class="c2"></div>
+    <div class="hl"><h1 id="heroTitle">Enter the threshold<br>of the morning</h1></div>
+    <div class="hc"><button class="btn cream" data-go="start">Start 14 free days</button><button class="btn" data-go="signin">Sign in</button></div>
+    <p class="hb">A dawn practice for India's vanaprastha years. Every morning at 6:30, live from home.</p>
+    <p class="hf">Includes one Sunday Circle. Nothing to pay until day 15.</p>
+  </div>
+</section>
+
+<style>
+.intro{text-align:center;padding:clamp(72px,9vw,128px) max(5vw,16px) clamp(24px,3vw,40px)}
+.intro svg{width:39px;height:64px;color:var(--ink)}
+.intro p{font-size:clamp(20px,2vw,24px);line-height:1.4;max-width:46em;margin:28px auto 0}
+</style>
+<section class="intro">
+  <svg aria-hidden="true"><use href="#arch"/></svg>
+  <p>Threshold is Deorhi's daily practice for the years after work and family duties ease. An hour each morning of movement, breath, one teaching for the life you live now, and meditation, so the day begins on purpose.</p>
+</section>
+
+<style>
+.sub{max-width:40em;margin-top:14px}
+.cards{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.jc{background:var(--bg);display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line);background:var(--tint)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.dt{position:absolute;top:14px;right:14px;background:#F3E1C1;color:#8A2200;font:19px/1.15 var(--serif);padding:8px 12px;text-align:right}
+.jb{padding:22px 22px 26px;display:flex;flex-direction:column;flex:1}
+.tag{align-self:flex-start;border:1px solid var(--line);background:var(--tint);font-size:15px;font-weight:400;padding:3px 10px;margin-bottom:16px}
+.jb h3{margin-bottom:6px}
+.jb .where{font-size:17px;margin-bottom:14px}
+.jb>p:not(.where){font-size:17px}
+.jb .end{margin-top:auto;padding-top:14px;border-top:1px solid var(--faint);font-size:16px;font-weight:400}
+.jb .btn{margin-top:auto;width:100%}
+@media(max-width:1040px){.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards.four{grid-template-columns:1fr}}
+</style>
+<section class="band" id="rhythms"><div class="in">
+  <p class="lab">The practice</p>
+  <h2>One practice, in four rhythms</h2>
+  <p class="sub soft">Dawn Practice is complete on its own. Members add the others as they wish.</p>
+  <div class="cards four">
+    <article class="jc"><div class="ph"><img src="assets/ill-dawn.jpg" alt="Illustration of two older people stretching their arms overhead as the sun rises"><span class="dt">6:30 am</span></div>
+      <div class="jb"><span class="tag">Daily</span><h3>Dawn Practice</h3><p class="where">Monday to Saturday</p><p>An hour of movement, breath, an insight and meditation. The heart of Threshold.</p><p class="end">In membership</p></div></article>
+    <article class="jc"><div class="ph"><img src="assets/ill-sunday.jpg" alt="Illustration of a circle of people seated on a rug in conversation"><span class="dt">8:00 am</span></div>
+      <div class="jb"><span class="tag">Weekly</span><h3>Sunday Circle</h3><p class="where">Every Sunday</p><p>An hour with an expert on that week's question. Send your question before it starts.</p><p class="end">In membership, and one free in your trial</p></div></article>
+    <article class="jc"><div class="ph"><img src="assets/ill-intention.jpg" alt="Illustration of a figure at an arched window looking at a starry sky"><span class="dt">21 days</span></div>
+      <div class="jb"><span class="tag">Course</span><h3>Intention</h3><p class="where">One subject, one teacher</p><p>Twenty-one days on a single text. First up: The Gita in 21 days, from 8 to 28 March.</p><p class="end">Priced separately</p></div></article>
+    <article class="jc"><div class="ph"><img src="assets/ill-journey.jpg" alt="Illustration of a figure standing in the doorway of a carved temple gateway"><span class="dt">A few days<br>a year</span></div>
+      <div class="jb"><span class="tag">Travel</span><h3>Journey</h3><p class="where">With Deorhi</p><p>Practice in the places it comes from. Each Intention ends in a place.</p><p class="end">Members book first</p></div></article>
+  </div>
+</div></section>
+
+<style>
+.realm{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,.72fr);gap:20px;min-height:560px}
+.realm>img{width:100%;height:100%;object-fit:cover}
+.realm>img:last-child{object-position:82% 50%}
+.panel{padding:clamp(30px,4vw,48px) clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:flex-end}
+.panel h2{margin:4px 0 20px}
+.panel p{font-size:17px}
+.panel .btn{margin-top:22px}
+.hour{display:flex;height:22px;margin:24px 0 22px;border:1px solid var(--line)}
+.parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.parts .k{display:block;width:22px;height:22px;border:1px solid var(--line);margin-bottom:12px}
+.parts b{display:block;font:400 24px/1.15 var(--serif);margin:4px 0 6px}
+.parts .t{font-size:15px;font-weight:400;color:var(--soft)}
+.parts span:last-child{font-size:16px}
+.week{border-collapse:collapse;width:100%;min-width:780px;margin-top:20px;font-size:16px}
+.week th,.week td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--faint);vertical-align:top}
+.week thead th{font:400 20px var(--serif);border-bottom-color:var(--line)}
+.week tbody th{font-weight:400}
+.week .sun{background:var(--tint)}
+.mt{margin-top:64px}
+@media(max-width:900px){.realm{grid-template-columns:1fr 1fr;min-height:0}.realm .panel{grid-column:1/-1}.realm>img{aspect-ratio:4/5}.parts{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.parts{grid-template-columns:1fr}}
+</style>
+<section class="band" id="hour" style="padding-top:clamp(24px,3vw,40px)"><div class="in">
+  <div class="realm">
+    <div class="panel mz">
+      <p class="lab">Monday to Saturday, 6:30 am</p>
+      <h2>Dawn Practice</h2>
+      <p>One hour in five parts, and a new hour every day, led by Yogacharya Surakshit Goswami.</p>
+      <p>Join live at 6:30, or watch it from the beginning until 8:30.</p>
+      <button class="btn" data-go="start">Start 14 free days</button>
+    </div>
+    <img src="assets/river.jpg" alt="Older men and women raise their arms in practice beside a fast river">
+    <img src="assets/teacher.jpg" alt="Yogacharya Surakshit Goswami seated in meditation on a terrace">
+  </div>
+  <h3 class="mt">The hour</h3>
+  <div class="hour" id="hourBar" role="img" aria-label="The hour: Opening 5 minutes, Movement 20, Breath 10, Insight 15, Meditation 10"></div>
+  <div class="parts" id="hourParts"></div>
+  <h3 class="mt">The week</h3>
+  <div class="scroll"><table class="week" id="week"></table></div>
+</div></section>
+
+<style>
+.testi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.testi>img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.testi .panel{justify-content:flex-start}
+.testi svg{width:26px;height:43px;color:var(--pe);margin-bottom:28px}
+.steps{list-style:none;padding:0;margin:8px 0 0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;border-top:1px solid var(--gl);padding:20px 0;font-size:17px}
+.steps li::before{content:counter(s);font:30px/1 var(--serif);color:var(--pe);grid-row:span 2}
+.steps b{font-weight:400;font-size:20px}
+@media(max-width:820px){.testi{grid-template-columns:1fr}.testi>img{aspect-ratio:3/2;min-height:0}}
+</style>
+<section class="band" id="join" style="padding-top:0"><div class="in testi">
+  <div class="panel mz">
+    <svg aria-hidden="true"><use href="#arch"/></svg>
+    <h2>How to join</h2>
+    <ol class="steps">
+      <li><b>Say Hi on WhatsApp</b><span>Or tap Start 14 free days on this page. Your free days begin that day.</span></li>
+      <li><b>Sign in with your mobile number</b><span>We send you a six-digit code. On the same phone you won't need it again.</span></li>
+      <li><b>At 6:30, tap Enter</b><span>The practice opens in Airmeet, our streaming partner. Each morning you join adds to your streak.</span></li>
+    </ol>
+  </div>
+  <img src="assets/circle.jpg" alt="Older men and women seated around a long table in conversation">
+</div></section>
+
+<style>
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.price{font:clamp(40px,4vw,48px)/1 var(--serif);margin:14px 0 16px}
+@media(max-width:900px){.cards.three{grid-template-columns:1fr}}
+</style>
+<section class="band" id="price" style="padding-top:0"><div class="in">
+  <p class="lab">Membership</p>
+  <h2>Begin with 14 free days</h2>
+  <div class="cards three">
+    <article class="jc"><div class="jb"><span class="tag">From the day you join</span><h3>14 free days</h3><div class="price">Free</div><p>Every Dawn Practice and one Sunday Circle. The 14 days start when you join, so no one joining late misses out.</p><button class="btn fill" data-go="start">Start 14 free days</button></div></article>
+    <article class="jc"><div class="jb"><span class="tag">From day 15</span><h3>Membership</h3><div class="price">₹999 a month</div><p>Every Dawn Practice and every Sunday Circle. Pay by UPI or card. Sample price.</p><p class="end">Your streak carries on</p></div></article>
+    <article class="jc"><div class="jb"><span class="tag">8 to 28 March</span><h3>The Gita in 21 days</h3><div class="price">₹10,000</div><p>Live each day, one cohort, with a chance to speak with the teacher. Paid once, on its own.</p><button class="btn" data-go="signin">Sign in to join</button></div></article>
+  </div>
+  <p class="fine soft" style="margin-top:16px">Prices and dates are proposals from the planning meeting, not final.</p>
+</div></section>
+
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:start}
+.faq h2{margin-bottom:14px}
+.faq .btn{width:100%;margin-top:24px}
+.faq .fine{text-align:center;margin-top:10px}
+details{border-bottom:1px solid var(--faint)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:22px/1.3 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary svg{width:24px;height:24px;flex:none;transition:transform .2s}
+details[open] summary svg{transform:rotate(180deg)}
+details p{font-size:17px;padding-bottom:20px;margin:0;max-width:36em}
+@media(max-width:820px){.faq{grid-template-columns:1fr}}
+</style>
+<section class="band" id="faq" style="padding-top:0"><div class="in faq">
+  <div>
+    <p class="lab">FAQ's</p>
+    <h2>Questions</h2>
+    <p class="soft">What to know before your first morning.</p>
+    <button class="btn" data-toast="On the live site this opens a WhatsApp chat with Threshold.">Ask on WhatsApp</button>
+    <p class="fine soft">Or tap Start 14 free days at the top of the page.</p>
+  </div>
+  <div>
+    <details><summary>What happens at 6:30?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>Tap Enter on your Threshold page and the hour opens in Airmeet, our streaming partner, in your browser. You can come in a few minutes early; the hour starts on its own at 6:30.</p></details>
+    <details><summary>What if I miss the morning?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>Watch that day's hour from the beginning until 8:30 am.</p></details>
+    <details><summary>What language are the sessions in?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>English, for now.</p></details>
+    <details><summary>What do the 14 free days include?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>Every Dawn Practice and one Sunday Circle. The days start when you join, and there is nothing to pay until day 15.</p></details>
+    <details><summary>Can I watch on two phones?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>One phone or computer at a time. Watching on a new one signs the other one out.</p></details>
+    <details><summary>How do I pay?<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>By UPI or card, from day 15. The Gita in 21 days is paid once, on its own.</p></details>
+  </div>
+</div></section>
+
+</main>
+
+<style>
+.member{display:none}
+body.in-member #landing{display:none}body.in-member .member{display:block}
+.member>.band{padding-top:clamp(36px,5vw,64px)}
+.phead h1{font-size:clamp(42px,5.2vw,64px);margin-bottom:12px}
+.phead p:last-child{margin-bottom:0}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:400;text-decoration:none;margin-bottom:16px}
+.back svg{width:18px;height:18px;transform:rotate(90deg)}
+.sec{margin-top:clamp(48px,6vw,72px)}
+.sec>h2{margin-bottom:6px}
+.notice{border:1px solid var(--line);padding:16px 20px;margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px}
+.stat{background:var(--bg);padding:24px clamp(20px,2.4vw,30px) 26px}
+.big{font:400 clamp(52px,5vw,68px)/1 var(--serif);margin:6px 0 6px}
+.stat>p:not(.lab){font-size:17px;margin-bottom:6px}
+.bar14{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;margin:14px 0 12px}
+.bar14 i{height:12px;border:1px solid var(--line)}.bar14 i.u{background:var(--ink)}
+.dots{display:flex;gap:6px;margin:14px 0 10px}
+.dot{width:40px;height:40px;border:1px solid var(--line);display:grid;place-items:center;font-size:15px;font-weight:400}
+.dot.on{background:var(--m);border-color:var(--m);color:var(--c)}
+.nudge{border:1px solid var(--line);padding:24px clamp(20px,3vw,32px);margin-top:20px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.nudge h3{margin-bottom:6px}.nudge p{margin:0;max-width:44em}
+.nudge.mz{border-color:var(--m)}
+.feat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.feat>img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.feat .panel{justify-content:flex-start}
+.feat h2{font-size:clamp(38px,4.4vw,56px);margin:4px 0 12px}
+.feat hr{border:0;border-top:1px solid var(--gl);margin:22px 0 18px}
+.stt{font-size:19px;font-weight:400}
+.cd{display:flex;gap:8px;margin:6px 0 14px}
+.cd div{border:1px solid var(--gl);min-width:clamp(64px,8vw,84px);padding:12px 6px 10px;text-align:center}
+.cd b{display:block;font:400 clamp(32px,3.6vw,46px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--pe)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.feat .btn.cream{min-width:min(100%,300px)}
+.fchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.fchips button{min-height:46px;padding:0 18px;border:1px solid var(--line);background:transparent;color:var(--ink);font:400 16px var(--sans);cursor:pointer}
+.fchips button[aria-pressed=true]{background:var(--m);border-color:var(--m);color:var(--c)}
+.sday{font:400 24px/1.2 var(--serif);margin:36px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:18px 8px;border-bottom:1px solid var(--faint);text-decoration:none;color:inherit}
+.srow:hover{background:var(--tint)}
+.srow .tm{font:400 24px/1.1 var(--serif)}
+.srow .tg{display:block;font-size:13px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.srow .ti{display:block;font:400 22px/1.25 var(--serif);margin:2px 0}
+.srow .tp{display:block;font-size:16px;color:var(--soft)}
+.st{font-size:15px;font-weight:400;white-space:nowrap;justify-self:end}
+.st.on{background:var(--m);color:var(--c);padding:5px 10px}
+.st.lk{border:1px solid var(--line);padding:4px 10px}
+.st.dim{color:var(--soft)}
+.banner{border:1px solid var(--line);padding:18px 20px;margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.banner p{margin:0}
+.parts2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:20px}
+.parts2 b{display:block;font:400 22px/1.2 var(--serif);margin:4px 0}
+.parts2 span{font-size:15px}.parts2 .t{color:var(--soft);font-weight:400}
+.qform{display:grid;gap:12px;max-width:640px;margin-top:16px}
+.qform textarea{font:300 18px/1.5 var(--sans);min-height:120px;padding:14px 16px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);resize:vertical}
+.qform .btn{justify-self:start}
+.d21{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.d21>*{display:block;background:var(--bg);padding:12px 10px 14px;min-height:96px;color:inherit;text-decoration:none}
+.d21>a:hover{background:var(--tint)}
+.d21 .dd{font-size:14px;font-weight:400;color:var(--soft)}
+.d21 b{display:block;font:400 18px/1.2 var(--serif);margin-top:6px}
+.d21 .pz{background:var(--tint)}
+.d21 .now{outline:2px solid var(--ink);outline-offset:-3px}
+.facts{list-style:none;padding:0;margin:6px 0 0}
+.facts li{border-top:1px solid var(--gl);padding:12px 0;font-size:17px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.pcell{background:var(--bg);padding:26px clamp(20px,3vw,32px)}
+.pcell h3{margin-bottom:10px}
+.kv{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:13px 0;border-bottom:1px solid var(--faint);font-size:17px}
+.kv:last-of-type{border-bottom:0}
+.kv b{font-weight:400}
+.kv a{font-weight:400}
+.pname{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 6px}
+.pname input{flex:1 1 200px;font:300 18px var(--sans);min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--faint);font-size:17px;cursor:pointer}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;width:54px;height:30px;margin:0;border:1px solid var(--line);position:relative;cursor:pointer;background:transparent}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:var(--ink);transition:left .15s}
+.sw input:checked{background:var(--m);border-color:var(--m)}.sw input:checked::after{left:27px;background:var(--c)}
+.plist{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));max-width:calc(var(--n,2) * 440px)}
+.plist .ph{aspect-ratio:16/10}
+.box.pay{max-width:680px}
+.planbox{border:1px solid var(--line);padding:28px clamp(20px,3vw,32px);margin:28px 0}
+.row{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:22px;align-items:center}
+.linkish{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;font:400 17px var(--sans);cursor:pointer;padding:8px 0;min-height:44px}
+@media(max-width:1000px){.parts2{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.stats,.pgrid{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.feat>img{aspect-ratio:3/2;min-height:0}.plist{grid-template-columns:1fr}}
+@media(max-width:620px){.srow{grid-template-columns:72px minmax(0,1fr);padding:16px 4px}.srow .tm{font-size:20px}.st{grid-column:2;justify-self:start;margin-top:6px}
+ .d21{grid-template-columns:repeat(2,minmax(0,1fr))}.d21>*{min-height:0}.parts2{grid-template-columns:1fr}}
+@media(max-width:400px){.cd div{min-width:0;flex:1}.dot{width:36px;height:36px}}
+</style>
+<main class="member" id="member"><div class="band"><div class="in" id="mview"></div></div></main>
+
+<style>
+.foot{padding:clamp(56px,6vw,80px) max(5vw,16px) 40px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px)}
+.foot svg{width:28px;height:46px;color:var(--c);margin-bottom:24px}
+.fbig{font-size:20px;color:var(--pe);max-width:28em}
+.fform{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.fphone{flex:1 1 240px;display:flex;align-items:center;border:1px solid var(--gl)}
+.fphone span{padding:0 0 0 16px;font-size:18px;font-weight:400}
+.fphone input{flex:1;min-height:52px;padding:0 16px 0 10px;background:transparent;border:0;color:var(--c);font:300 18px var(--sans)}
+.fphone input::placeholder{color:var(--pe);opacity:1}
+.fform .btn{flex:0 0 auto}
+.ferr{min-height:1.5em;margin-top:8px;font-weight:400;color:#FFD3B8}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.fcols h3{font-size:22px;color:var(--pe);margin-bottom:14px}
+.fcols a,.fcols button{display:block;font:300 17px/1 var(--sans);color:var(--c);text-decoration:none;padding:10px 0;background:none;border:0;cursor:pointer;text-align:left}
+.fcols a:hover,.fcols button:hover{text-decoration:underline}
+.fbot{border-top:1px solid var(--gl);margin-top:56px;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:14px;color:var(--pe)}
+body.signed .fsign{display:none}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:420px){.fcols{grid-template-columns:1fr 1fr}}
+</style>
+<footer class="foot mz"><div class="in">
+  <div class="fgrid">
+    <div>
+      <svg aria-hidden="true"><use href="#arch"/></svg>
+      <div class="fsign">
+        <p class="fbig">Start your 14 free days with your mobile number. We send you a six-digit code.</p>
+        <form class="fform" id="footForm" novalidate>
+          <label class="fphone"><span>+91</span><input id="footPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="Mobile number" aria-label="Mobile number"></label>
+          <button class="btn cream" type="submit">Send code</button>
+        </form>
+        <p class="ferr" id="footErr" role="alert"></p>
+      </div>
+    </div>
+    <nav class="fcols" aria-label="More">
+      <div><h3>Threshold</h3><a href="#hour">Dawn Practice</a><a href="#rhythms">Sunday Circle</a><a href="#price">The Gita in 21 days</a></div>
+      <div><h3>Deorhi</h3><a href="https://www.deorhi.com/roots">Roots</a><a href="https://www.deorhi.com/return">Return</a><a href="https://www.deorhi.com/revel">Revel</a></div>
+      <div><h3>Help</h3><a href="#faq">Questions</a><button data-go="signin" id="footSign">Sign in</button></div>
+    </nav>
+  </div>
+  <div class="fbot"><span>Deorhi™ by The Times of India</span><span>Demo site for review: payments and text messages are simulated</span></div>
+</div></footer>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(30,8,2,.6);display:none;align-items:end;justify-content:center;padding:16px}
+.sheet.open{display:flex}
+.sp{background:var(--bg);color:var(--ink);border:1px solid var(--line);width:min(560px,100%);padding:32px clamp(20px,4vw,40px);max-height:calc(100dvh - 32px);overflow:auto}
+@media(min-width:700px){.sheet{align-items:center}}
+.sp h2{font-size:clamp(34px,4vw,42px);margin-bottom:10px}
+.sp label{display:block;font-weight:400;margin:20px 0 8px}
+.sp input[type=tel],.sp input[type=text]{font:300 20px var(--sans);width:100%;min-height:56px;padding:0 16px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink)}
+.phone{display:flex;align-items:center;gap:12px}.phone span{font-size:20px;font-weight:400}
+.err{color:light-dark(#A11200,#FFB8A0);font-weight:400;margin-top:10px;min-height:1.5em}
+.radios{display:flex;gap:12px;flex-wrap:wrap}
+.sp .radios label{margin:0;display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:0 20px;min-height:52px;cursor:pointer}
+.radios input{width:20px;height:20px;accent-color:#8A2200}
+</style>
+<div class="sheet" id="signin" role="dialog" aria-modal="true" aria-labelledby="signinTitle"><div class="sp" id="signinPanel"></div></div>
+<div class="sheet" id="handoff" role="dialog" aria-modal="true" aria-labelledby="handoffTitle"><div class="sp" id="handoffPanel"></div></div>
+
+<style>
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;background:var(--m);color:var(--c);border:1px solid rgba(245,225,190,.7);display:grid;place-items:center;cursor:pointer;padding:0}
+.wa svg{width:26px;height:26px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:60;background:#3A0E00;color:#F5E1BE;border:1px solid rgba(245,225,190,.4);padding:14px 20px;font-size:16px;display:none;max-width:calc(100vw - 32px)}
+.toast.show{display:block}
+.callout{border:1px solid var(--line);background:var(--tint);padding:14px 16px;font-size:16px;font-weight:400}
+.democode{border:1px dashed var(--line);padding:14px 16px;margin:18px 0 4px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;font-size:16px}
+.democode b{font:400 34px/1 var(--serif);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.pay2{max-width:1040px}
+.paygrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.paygrid fieldset{border:0;padding:0;margin:0}
+.pm{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);padding:18px 18px;margin-top:-1px;cursor:pointer}
+.pm.on{background:var(--tint)}
+.pm input{width:20px;height:20px;margin:4px 0 0;accent-color:#8A2200;flex:none}
+.pm>span{display:grid;gap:10px;flex:1}.pm b{font-weight:400;font-size:19px}
+.apps{display:flex;flex-wrap:wrap;gap:8px}
+.app{min-height:46px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:400 16px var(--sans);cursor:pointer}
+.app[aria-pressed=true]{background:var(--m);border-color:var(--m);color:var(--c)}
+.pm input[type=text]{font:300 19px var(--sans);width:100%;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink)}
+.osum{border:1px solid var(--line);padding:26px clamp(20px,3vw,30px);background:var(--bg)}
+.osum h3{margin-bottom:8px}.osum .kv{font-size:16px}
+.kv.tot{border-top:1px solid var(--line);border-bottom:0;margin-top:6px;padding-top:16px;font-size:19px}
+.kv.tot b{font:400 30px/1 var(--serif)}
+.wait{height:4px;background:var(--faint);overflow:hidden;margin:18px 0 18px;max-width:420px}
+.wait i{display:block;height:100%;width:40%;background:var(--ink);animation:slide 1.2s ease-in-out infinite alternate}
+@keyframes slide{from{transform:translateX(-10%)}to{transform:translateX(160%)}}
+.facts.dark li{border-top-color:var(--faint)}
+@media(max-width:860px){.paygrid{grid-template-columns:1fr}.osum{order:-1}}
+</style>
+<button class="wa" data-toast="On the live site this opens a WhatsApp chat with Threshold." aria-label="Chat with Threshold on WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></button>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
+<script>
+{
+// Threshold member site. Everything a member can do goes through the backend
+// (window.THRESHOLD_API, set in config.js): sign-in, sessions, entry, payment.
+
+const API = String(window.THRESHOLD_API || '').replace(/\/$/, '');
+
+// ---------- time, always India time; the clock is the server's ----------
+const IST = 330 * 60000;
+const at = (y, mo, d, h = 0, mi = 0) => Date.UTC(y, mo - 1, d, h, mi) - IST;
+const wall = t => new Date(t + IST);
+const keyOf = t => wall(t).toISOString().slice(0, 10);
+const fromKey = (k, h = 0, mi = 0) => { const [y, m, d] = k.split('-').map(Number); return at(y, m, d, h, mi); };
+const addDays = (k, n) => keyOf(fromKey(k, 12) + n * 864e5);
+const fmt = o => new Intl.DateTimeFormat('en-IN', Object.assign({timeZone: 'Asia/Kolkata'}, o));
+const fTime = fmt({hour: 'numeric', minute: '2-digit'}), fDay = fmt({weekday: 'long', day: 'numeric', month: 'long'}), fShort = fmt({weekday: 'short', day: 'numeric', month: 'short'}), fStamp = fmt({day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'});
+const time = t => fTime.format(t);
+const dayLong = t => fDay.format(t);
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const rupees = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+let offset = 0;  // server clock minus this device's clock
+const now = () => Date.now() + offset;
+const todayKey = () => keyOf(now());
+
+// ---------- sample content shown on the landing page ----------
+const PARTS = [
+  {n:'Opening', m:5, t:'6:30', c:'#4A1200', d:"Arrive, and set the day's aim."},
+  {n:'Movement', m:20, t:'6:35', c:'#8A2200', d:'Joints, standing, balance and a slow sun salutation.'},
+  {n:'Breath', m:10, t:'6:55', c:'#B0502C', d:'Anulom vilom, bhramari and deep breathing.'},
+  {n:'Insight', m:15, t:'7:05', c:'#CF8A62', d:'One teaching for the life you live now.'},
+  {n:'Meditation', m:10, t:'7:20', c:'#E7BE96', d:'Guided at first, then silent.'}
+];
+const WEEK = [['Mon','Spine','Question'],['Tue','Balance','Scripture'],['Wed','Strength','Other traditions'],['Thu','Hips and knees','Science'],['Fri','Sun salutation','Life story'],['Sat','Restore','Practice'],['Sun','Sunday Circle','8:00 am']];
+const GITA_START = '2027-03-08';
+const KIND = {
+  dawn: {name:'Dawn Practice', img:'teacher.jpg', alt:'Yogacharya Surakshit Goswami seated in meditation on a terrace', enter:'Enter Dawn Practice', off:'dawn'},
+  sunday: {name:'Sunday Circle', img:'circle.jpg', alt:'Older men and women seated around a long table in conversation', enter:'Enter Sunday Circle', off:'sunday'},
+  gita: {name:'The Gita in 21 days', img:'ill-intention.jpg', alt:'Illustration of a figure at an arched window under stars', enter:"Enter today's session", off:'gita-21'}
+};
+const PRODUCT = {
+  sub: {id:'subscription', name:'Threshold membership', short:'Membership', per:' a month'},
+  gita: {id:'gita-21', name:'The Gita in 21 days', short:'The Gita in 21 days', per:', paid once'},
+  journey: {id:'journey-vrindavan', name:'Journey to Vrindavan, booking amount', short:'Journey to Vrindavan', per:', counts towards the full price'}
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- talking to the backend ----------
+let TOKEN = null;
+try { TOKEN = localStorage.getItem('threshold.session'); } catch (e) {}
+function keepToken(t) { TOKEN = t; try { t ? localStorage.setItem('threshold.session', t) : localStorage.removeItem('threshold.session'); } catch (e) {} }
+async function api(path, body) {
+  let r;
+  try {
+    r = await fetch(API + path, {method: body ? 'POST' : 'GET', headers: Object.assign({'content-type': 'application/json'}, TOKEN ? {'x-session': TOKEN} : {}), body: body ? JSON.stringify(body) : undefined});
+  } catch (e) { throw Object.assign(new Error('network'), {code: 'network'}); }
+  let data = {};
+  try { data = await r.json(); } catch (e) {}
+  if (r.status === 401 && TOKEN && path !== '/signout') { lostSession(data.error); throw Object.assign(new Error(data.error), {code: data.error, handled: true}); }
+  if (!r.ok) throw Object.assign(new Error(data.error || 'server'), {code: data.error || 'server'});
+  if (typeof data.now === 'number') offset = data.now - Date.now();
+  else if (typeof data.now === 'string') offset = Date.parse(data.now) - Date.now();
+  return data;
+}
+const SAY = {
+  network: "We couldn't reach Threshold. Check your connection and try again.",
+  server: 'Something went wrong on our side. Try again in a minute.',
+  invalid_phone: 'Enter a 10-digit Indian mobile number.',
+  too_many_codes: 'Too many codes for this number. Try again in an hour.',
+  wrong_code: "That code isn't right. Check it and try again.",
+  code_expired: 'That code has expired. Send a new one.',
+  no_code: 'Send a code first.',
+  too_many_tries: 'Too many tries. Send a new code.',
+  demo_off: 'Skipping sign-in is switched off.',
+  name_required: 'Add your first name.'
+};
+const say = e => SAY[e.code] || SAY.server;
+
+// ---------- what we know about the member ----------
+let ME = null, LIST = [], GITA_LIST = null, signedIn = false, loading = false;
+const CACHE = new Map();
+const UI = {step: 'phone', phone: '', demoCode: '', newMember: false, filter: 'all', notice: ''};
+function adopt(x) {
+  const s = {id:x.id, kind:x.kind, key:x.date, start:x.startsAt, end:x.endsAt, opens:x.opensAt, replay:x.replayUntil, title:x.title, topic:x.topic,
+    move:x.move, lens:x.lens, insight:x.insight, day:x.day, ch:x.chapter, demo:x.demo, acc:x.access || {allowed:false, reason:'no_trial'}};
+  CACHE.set(s.id, s);
+  return s;
+}
+const has = p => !!ME && ME.purchases.includes(p);
+const M = {
+  get paid() { return !!ME?.membership.active; },
+  get gita() { return has('gita-21'); },
+  get journey() { return has('journey-vrindavan'); },
+  get day() { return ME?.trial.day ?? 15; },
+  get trialOver() { return !M.paid && !ME?.trial.active; },
+  get daysLeft() { return ME?.trial.daysLeft ?? 0; },
+  get lastFree() { return ME?.trial.lastDay || todayKey(); },
+  get freeSunday() { return !!ME?.freeSundayOn; },
+  get streak() { return ME?.streak ?? 0; },
+  get blocked() { return !!ME?.member.blocked; }
+};
+const name = () => ME?.member.name || 'there';
+const price = id => rupees(ME?.prices?.[id]);
+
+async function load() {
+  const [me, list] = await Promise.all([api('/me'), api('/sessions?days=15')]);
+  ME = me; LIST = list.sessions.map(adopt);
+  signedIn = true;
+}
+async function loadGita() {
+  if (GITA_LIST) return;
+  GITA_LIST = (await api('/sessions?offering=gita-21')).sessions.map(adopt);
+}
+async function refresh() {
+  if (!signedIn || loading) return;
+  loading = true;
+  try { await load(); if (GITA_LIST) { GITA_LIST = null; await loadGita(); } render(); } catch (e) {} finally { loading = false; }
+}
+function lostSession(code) {
+  keepToken(null); signedIn = false; ME = null; LIST = []; GITA_LIST = null; CACHE.clear();
+  history.replaceState(null, '', location.pathname); show();
+  UI.newMember = false; UI.step = 'phone';
+  UI.notice = code === 'signed_in_elsewhere' ? 'You signed in on another phone or computer, so this one was signed out. Sign in again to watch here.' : 'Your session has ended. Sign in again.';
+  renderSignin(); openSheet('signin');
+}
+
+function status(s) { const t = now(); return t < s.opens ? 'upcoming' : t < s.start ? 'open' : t < s.end ? 'live' : t < s.replay ? 'replay' : 'ended'; }
+function upcoming() { const t = now(); return LIST.filter(s => s.replay > t && (s.kind !== 'gita' || M.gita)); }
+function nextOf(s) { const t = now(); return LIST.find(x => x.kind === s.kind && x.start > s.start && x.replay > t && !x.demo) || (s.next && CACHE.get(s.next)) || null; }
+
+// Who may enter what is decided by the server; these are the words for it.
+function access(s) {
+  const a = s.acc;
+  if (a.allowed) return {ok: true, free: !!a.freeSunday};
+  const join = {ok: false, cta: 'Become a member', go: 'pay'};
+  switch (a.reason) {
+    case 'blocked': return {ok: false, why: 'Your access is paused. Message the Threshold team on WhatsApp and we will sort it out.'};
+    case 'not_purchased': return {ok: false, why: 'This is part of The Gita in 21 days, which is bought separately.', cta: 'See the 21 days', go: 'o-gita'};
+    case 'trial_ended': return Object.assign(join, {why: 'Your 14 free days have ended.'});
+    case 'after_trial': return Object.assign(join, {why: `This is after your free days end on ${dayLong(fromKey(M.lastFree, 12))}.`});
+    case 'free_sunday_used': return Object.assign(join, {why: 'You have used your free Sunday in the trial.'});
+    default: return Object.assign(join, {why: 'Become a member to join.'});
+  }
+}
+
+// ---------- landing ----------
+const hourBar = () => PARTS.map(p => `<div style="width:${p.m / 60 * 100}%;background:${p.c}"></div>`).join('');
+const hourParts = () => PARTS.map(p => `<div><span class="k" style="background:${p.c}"></span><span class="t">${p.t}, ${p.m} minutes</span><b>${p.n}</b><span>${p.d}</span></div>`).join('');
+$('hourBar').innerHTML = hourBar();
+$('hourParts').innerHTML = hourParts();
+$('week').innerHTML = `<thead><tr><th></th>${WEEK.map(w => `<th class="${w[0] === 'Sun' ? 'sun' : ''}">${w[0]}</th>`).join('')}</tr></thead><tbody>
+<tr><th>Movement</th>${WEEK.map(w => `<td class="${w[0] === 'Sun' ? 'sun' : ''}">${w[1]}</td>`).join('')}</tr>
+<tr><th>Insight lens</th>${WEEK.map(w => `<td class="${w[0] === 'Sun' ? 'sun' : ''}">${w[2]}</td>`).join('')}</tr></tbody>`;
+
+// ---------- sign-in ----------
+const skipLine = () => `<p class="fine soft" style="margin-top:18px;border-top:1px solid var(--faint);padding-top:14px">Demo: <button class="linkish" id="skipSignin">Skip sign-in</button> and go straight in as Asha, a sample member.</p>`;
+function renderSignin() {
+  const p = $('signinPanel');
+  const notice = UI.notice ? `<p class="callout">${esc(UI.notice)}</p>` : '';
+  if (UI.step === 'phone') {
+    p.innerHTML = `<p class="lab">Threshold</p><h2 id="signinTitle">${UI.newMember ? 'Start your 14 free days' : 'Sign in'}</h2>${notice}
+      <p class="soft">Use your mobile number. We send you a six-digit code.</p>
+      <label for="phone">Mobile number</label>
+      <div class="phone"><span>+91</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="98765 43210" value="${esc(UI.phone)}"></div>
+      <div class="err" id="signErr" role="alert"></div>
+      <div class="row"><button class="btn fill" id="sendCode">Send code</button><button class="linkish" data-go="close">Not now</button></div>${skipLine()}`;
+  } else if (UI.step === 'code') {
+    const d = UI.phone;
+    p.innerHTML = `<p class="lab">Threshold</p><h2 id="signinTitle">Enter your code</h2>
+      <p class="soft">Sent to +91 ${esc(d.slice(0, 2))}•••••${esc(d.slice(-3))}.</p>
+      ${UI.demoCode ? `<div class="democode"><span>Demo: text messages are not connected yet, so here is your code.</span><b>${esc(UI.demoCode.slice(0, 3))} ${esc(UI.demoCode.slice(3))}</b></div>` : ''}
+      <label for="code">Six-digit code</label>
+      <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+      <div class="err" id="signErr" role="alert"></div>
+      <div class="row"><button class="btn fill" id="verify">Sign in</button><button class="linkish" id="changeNum">Change number</button><button class="linkish" id="resend">Send a new code</button></div>${skipLine()}`;
+  } else {
+    p.innerHTML = `<p class="lab">Threshold</p><h2 id="signinTitle">Welcome to Threshold</h2>
+      <p class="soft">Your 14 free days start today.</p>
+      <label for="name">What should we call you?</label>
+      <input id="name" type="text" autocomplete="given-name" placeholder="Your first name">
+      <div class="err" id="signErr" role="alert"></div>
+      <div class="row"><button class="btn fill" id="saveProfile">Continue</button></div>`;
+  }
+  const f = p.querySelector('input'); if (f) setTimeout(() => f.focus(), 30);
+}
+function openSheet(id) { $(id).classList.add('open'); }
+function closeSheet(id) { $(id).classList.remove('open'); }
+function busy(btn, label) { btn.dataset.label = btn.textContent; btn.textContent = label; btn.setAttribute('aria-disabled', 'true'); }
+function unbusy(btn) { if (btn.dataset.label) btn.textContent = btn.dataset.label; btn.removeAttribute('aria-disabled'); }
+async function signedInWith(res) {
+  keepToken(res.token);
+  UI.notice = '';
+  if (res.needsProfile) { UI.step = 'profile'; renderSignin(); return; }
+  await load();
+  closeSheet('signin'); go('home');
+  if (res.signedOutElsewhere) toast('You were signed in on another phone. That phone is now signed out.');
+}
+
+// ---------- member area: pieces ----------
+let marks = [], nextMark = Infinity, view = 'home';
+function track(s) { for (const b of [s.opens, s.start, s.end, s.replay]) if (b > now()) marks.push(b); }
+const head = (lab, title, sub) => `<div class="phead"><p class="lab">${lab}</p><h1>${title}</h1>${sub ? `<p class="soft">${sub}</p>` : ''}</div>`;
+const back = (href, label) => `<a class="back" href="#${href}"><svg aria-hidden="true"><use href="#chev"/></svg>${label}</a>`;
+const dayName = k => k === todayKey() ? 'Today' : k === addDays(todayKey(), 1) ? 'Tomorrow' : dayLong(fromKey(k, 12));
+const heading = s => s.demo ? s.title : s.kind === 'dawn' ? 'Dawn Practice' : s.title;
+const blockedNote = () => M.blocked ? `<div class="notice"><span>Your access is paused. Message the Threshold team on WhatsApp and we will sort it out.</span></div>` : '';
+
+function rel(ms) {
+  if (ms < 6e4) return 'Starts in under a minute';
+  const h = Math.floor(ms / 36e5), m = Math.min(59, Math.ceil((ms % 36e5) / 6e4));
+  return `Starts in ${h ? h + ' h ' : ''}${m} min`;
+}
+function cdInner(ms) {
+  ms = Math.max(0, ms);
+  const v = [Math.floor(ms / 864e5), Math.floor(ms % 864e5 / 36e5), Math.floor(ms % 36e5 / 6e4), Math.floor(ms % 6e4 / 1e3)];
+  return v.map((n, i) => `<div><b>${String(n).padStart(2, '0')}</b><span>${['days', 'hours', 'min', 'sec'][i]}</span></div>`).join('');
+}
+const countdown = target => `<div class="cd" role="timer" aria-label="Time until it starts" data-cd="${target}">${cdInner(target - now())}</div>`;
+
+function chip(s) {
+  const a = access(s), st = status(s); track(s);
+  if (!a.ok) return `<span class="st lk">${M.blocked ? 'Paused' : s.kind === 'gita' ? 'Not joined' : 'Needs membership'}</span>`;
+  if (st === 'live') return '<span class="st on">Live now</span>';
+  if (st === 'open') return '<span class="st on">Waiting room open</span>';
+  if (st === 'replay') return `<span class="st">Replay until ${time(s.replay)}</span>`;
+  if (st === 'ended') return '<span class="st dim">Ended</span>';
+  const ms = s.start - now();
+  if (ms < 864e5) return `<span class="st" data-rel="${s.start}">${rel(ms)}</span>`;
+  if (a.free) return '<span class="st">Your free Sunday</span>';
+  return '';
+}
+const row = s => `<a class="srow" href="#s-${s.id}"><span class="tm">${time(s.start)}</span><span><span class="tg">${KIND[s.kind].name}${s.demo ? ', demo' : ''}</span><span class="ti">${esc(s.title)}</span><span class="tp">${esc(s.topic)}</span></span>${chip(s)}</a>`;
+function grouped(list) { let out = '', last = ''; for (const s of list) { if (s.key !== last) { out += `<h3 class="sday">${dayName(s.key)}</h3>`; last = s.key; } out += row(s); } return out; }
+
+function remindBtn(s) {
+  const off = KIND[s.kind].off, on = !!ME.reminders[off];
+  return `<button class="btn" data-remind="${off}" aria-pressed="${on}">${on ? `WhatsApp reminders on for ${KIND[s.kind].name}` : 'Remind me on WhatsApp'}</button>`;
+}
+function stateBlock(s, compact) {
+  const a = access(s), st = status(s), k = KIND[s.kind];
+  if (!a.ok) return `<p class="stt">${a.why}</p>${a.cta ? `<div class="acts"><button class="btn cream" data-go="v:${a.go}">${a.cta}</button></div>` : ''}`;
+  const enter = label => `<button class="btn cream" data-enter="${s.id}">${label}</button>`;
+  const free = a.free ? '<p class="fine">This is your one free Sunday in the trial.</p>' : '';
+  if (st === 'upcoming') return `<p class="stt">Starts in</p>${countdown(s.start)}<p class="fine">The waiting room opens at ${time(s.opens)}.</p>${free}<div class="acts">${compact ? `<a class="btn" href="#s-${s.id}">Open session</a>` : remindBtn(s)}</div>`;
+  if (st === 'open') return `<p class="stt">The waiting room is open. Starts in</p>${countdown(s.start)}${free}<div class="acts">${enter('Enter the waiting room')}</div><p class="fine">Opens in Airmeet in a new tab.</p>`;
+  if (st === 'live') return `<p class="stt">Live now. Started ${plural(Math.max(1, Math.round((now() - s.start) / 6e4)), 'minute')} ago; you join at the live point.</p>${free}<div class="acts">${enter(k.enter)}</div><p class="fine">Opens in Airmeet in a new tab.</p>`;
+  if (st === 'replay') return `<p class="stt">This session has ended. Watch it from the beginning until ${time(s.replay)}.</p><div class="acts">${enter('Watch from the beginning')}</div>`;
+  const nx = nextOf(s);
+  return `<p class="stt">This session has ended.</p>${nx ? `<div class="acts"><a class="btn cream" href="#s-${nx.id}">See the next one</a></div>` : ''}`;
+}
+function feature(s) {
+  const st = status(s), k = KIND[s.kind];
+  const lab = {upcoming:'Next up', open:'Starting soon', live:'Live now', replay:'Replay'}[st];
+  return `<div class="feat"><div class="panel mz"><p class="lab">${lab}: ${k.name}</p><h2>${esc(heading(s))}</h2>
+    <p class="stt">${dayName(s.key)}, ${time(s.start)} to ${time(s.end)}</p><p>${s.kind === 'dawn' ? `Movement: ${esc(s.move.toLowerCase())}. Insight: ${esc(s.insight)}.` : esc(s.topic) + '.'}</p><hr>
+    ${stateBlock(s, true)}${st !== 'upcoming' ? `<p class="fine"><a href="#s-${s.id}">Session details</a></p>` : ''}</div><img src="assets/${k.img}" alt="${k.alt}"></div>`;
+}
+const weekDots = () => ME.week.map((d, i) => `<span class="dot ${d.done ? 'on' : ''}">${'MTWTFS'[i]}</span>`).join('');
+const weekCount = () => ME.week.filter(d => d.done).length;
+function stats() {
+  const left = M.daysLeft, day = M.day;
+  const c1 = `<div class="stat"><p class="lab">Your streak</p><div class="big">${M.streak}</div><p>${M.streak === 1 ? 'morning' : 'mornings'} in a row</p><div class="dots" role="img" aria-label="This week: ${weekCount()} of 6 mornings">${weekDots()}</div><p class="fine soft">Sundays never break it.</p></div>`;
+  const c2 = M.paid ? `<div class="stat"><p class="lab">Your plan</p><div class="big">Member</div><p>Every Dawn Practice and every Sunday Circle, until ${dayLong(fromKey(ME.membership.paidUntil, 12))}.</p></div>`
+    : !M.trialOver ? `<div class="stat"><p class="lab">Free trial</p><div class="big">${left}</div><p>free ${left === 1 ? 'day' : 'days'} left, including today</p><div class="bar14" role="img" aria-label="Day ${day} of 14">${Array.from({length:14}, (_, i) => `<i class="${i < day ? 'u' : ''}"></i>`).join('')}</div><p class="fine soft">Day ${day} of 14. Last free day: ${dayLong(fromKey(M.lastFree, 12))}.</p></div>`
+    : `<div class="stat"><p class="lab">Free trial</p><div class="big">0</div><p>free days left</p><p class="fine soft">Become a member to keep going.</p></div>`;
+  const c3 = M.paid ? `<div class="stat"><p class="lab">Sunday Circle</p><div class="big">Every</div><p>Sunday, in your membership.</p></div>`
+    : `<div class="stat"><p class="lab">Free Sunday</p><div class="big">${M.freeSunday ? 0 : 1}</div><p>${M.freeSunday ? 'Your free Sunday is used. Members join every Sunday.' : 'free Sunday Circle in your trial.'}</p></div>`;
+  return `<div class="cards stats">${c1}${c2}${c3}</div>`;
+}
+function memberNudge() {
+  const left = M.daysLeft, urgent = left <= 3;
+  return `<div class="nudge ${urgent ? 'mz' : ''}"><div><h3>${urgent ? `Only ${plural(left, 'free day')} left` : 'Keep your mornings after day 14'}</h3><p>${urgent ? 'Become a member now and your streak carries on without a break.' : `Your free days end on ${dayLong(fromKey(M.lastFree, 12))}. Membership keeps every Dawn Practice and every Sunday Circle, for ${price('subscription')} a month.`}</p></div><button class="btn ${urgent ? 'cream' : 'fill'}" data-go="v:pay">Become a member</button></div>`;
+}
+function offer(img, alt, dt, tag, title, text, cta, go, cls) {
+  return `<article class="jc"><div class="ph"><img src="assets/${img}" alt="${alt}"><span class="dt">${dt}</span></div><div class="jb"><span class="tag">${tag}</span><h3>${title}</h3><p>${text}</p><button class="btn ${cls || ''}" data-go="${go}">${cta}</button></div></article>`;
+}
+const gitaCard = cls => offer('ill-intention.jpg', 'Illustration of a figure at an arched window under stars', '8 to 28<br>March', M.gita ? "You're in" : `${price('gita-21')}, paid once`, 'The Gita in 21 days', 'One text, one teacher, one cohort: a chapter and a life question each evening.', M.gita ? 'See your 21 days' : 'See the 21 days', 'v:o-gita', cls);
+const journeyCard = cls => offer('journey-vrindavan.jpg', 'Decorated deities in a temple in Vrindavan', 'Janmashtami', M.journey ? 'Place reserved' : 'Members book first', 'Journey to Vrindavan', 'Practice in the place the Gita comes from, with Deorhi, to close the 21 days.', 'See the journey', 'v:o-journey', cls);
+function nudges() {
+  const c = [];
+  if (!M.gita) c.push(gitaCard('fill'));
+  if (!M.journey) c.push(journeyCard('fill'));
+  return c.length ? `<section class="sec"><p class="lab">Go further</p><h2>Add to your practice</h2><div class="cards plist" style="--n:${c.length}">${c.join('')}</div></section>` : '';
+}
+function d21(cur) {
+  if (!GITA_LIST) { loadGita().then(render, () => {}); return '<p class="soft" style="margin-top:20px">Loading the 21 days…</p>'; }
+  const byDate = Object.fromEntries(GITA_LIST.map(s => [s.key, s]));
+  const cells = [];
+  for (let i = 0; i < 21; i++) {
+    const k = addDays(GITA_START, i), s = byDate[k], d = fShort.format(fromKey(k, 12));
+    cells.push(s ? `<a class="${cur === s.day ? 'now' : ''}" href="#s-${s.id}"><span class="dd">${d}</span><b>Chapter ${s.ch}</b></a>` : `<div class="pz"><span class="dd">${d}</span><b>Pause</b></div>`);
+  }
+  return `<div class="d21">${cells.join('')}</div>`;
+}
+
+// ---------- member area: pages ----------
+function vHome() {
+  const t = now(), hr = wall(t).getUTCHours();
+  const list = upcoming(), feat = list.find(s => status(s) !== 'ended' && access(s).ok);
+  const rest = list.filter(s => s !== feat && status(s) !== 'ended').slice(0, 4);
+  let h = head(`${dayLong(t)}, ${time(t)}`, `${hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening'}, ${esc(name())}`) + blockedNote() + stats();
+  if (!M.paid && !M.trialOver) h += memberNudge();
+  if (M.trialOver) h += `<div class="feat"><div class="panel mz"><p class="lab">Free trial</p><h2>Your 14 free days have ended</h2><p>Become a member to keep your morning practice and join every Sunday Circle. Your streak of ${M.streak} carries on.</p><hr><div class="acts"><button class="btn cream" data-go="v:pay">Become a member</button></div></div><img src="assets/river.jpg" alt="Older men and women raise their arms in practice beside a fast river"></div>`;
+  else if (feat) h += feature(feat);
+  if (rest.length) h += `<section class="sec"><h2>Coming up</h2>${grouped(rest)}<div class="acts" style="margin-top:24px"><a class="btn" href="#sessions">See all sessions</a></div></section>`;
+  return h + nudges();
+}
+function vSessions() {
+  const f = UI.filter;
+  let list;
+  if (f === 'gita') { if (!GITA_LIST) { loadGita().then(render, () => {}); list = []; } else list = GITA_LIST; }
+  else list = upcoming().filter(s => f === 'all' || s.kind === f);
+  const chips = [['all', 'All'], ['dawn', 'Dawn Practice'], ['sunday', 'Sunday Circle'], ['gita', 'The Gita in 21 days']].map(([v, l]) => `<button data-filter="${v}" aria-pressed="${f === v}">${l}</button>`).join('');
+  let banner = '';
+  if (f === 'gita' && !M.gita) banner = `<div class="banner"><p>You can see all 21 days here. Join to enter the sessions.</p><button class="btn fill" data-go="v:o-gita">See the 21 days</button></div>`;
+  else if (f === 'all' && !M.gita) banner = `<div class="banner"><p>The Gita in 21 days runs from 8 to 28 March, live each evening.</p><button class="btn" data-go="v:o-gita">See the 21 days</button></div>`;
+  else if (f === 'all' && now() < fromKey(GITA_START) && !list.some(s => s.kind === 'gita')) banner = `<div class="banner"><p>Your 21 days of the Gita start on ${dayLong(fromKey(GITA_START, 12))}.</p><button class="btn" data-filter="gita">See the 21 days</button></div>`;
+  const empty = f === 'gita' && !GITA_LIST ? '<p class="sday">Loading…</p>' : '<p class="sday">Nothing scheduled in the next two weeks.</p>';
+  return head('Sessions', 'Upcoming sessions', f === 'gita' ? '8 to 28 March, live at 7:00 pm. All times are India time.' : 'The next two weeks. All times are India time.') + blockedNote()
+    + `<div class="fchips" role="group" aria-label="Show">${chips}</div>${banner}` + (list.length ? grouped(list) : empty);
+}
+function vSession(id) {
+  const s = CACHE.get(id);
+  if (!s) {
+    api('/sessions/' + encodeURIComponent(id)).then(r => { const x = adopt(r.session); x.next = r.next; if (view === 's-' + id) render(); },
+      e => { if (!e.handled && view === 's-' + id) $('mview').innerHTML = back('sessions', 'All sessions') + head('Sessions', 'This session is not on the schedule'); });
+    return back('sessions', 'All sessions') + '<p class="soft">Loading the session…</p>';
+  }
+  track(s);
+  const k = KIND[s.kind], st = status(s);
+  const lines = s.kind === 'dawn' ? `<p>Movement: ${esc(s.move.toLowerCase())}. Insight, ${esc(s.lens)}: ${esc(s.insight)}.</p><p>With Yogacharya Surakshit Goswami.</p>`
+    : s.kind === 'sunday' ? `<p>${esc(s.topic)}. An hour with an expert, then the moderator puts members' questions to them.</p>`
+    : `<p>${esc(s.topic)}. Live with the teacher; raise your hand to speak.</p>`;
+  const demo = s.demo ? '<p class="fine">A demo session, scheduled for this review. It plays a recorded sample class in Airmeet.</p>' : '';
+  let h = back(view === 'home' ? 'home' : 'sessions', 'All sessions') + blockedNote()
+    + `<div class="feat" style="margin-top:0"><div class="panel mz"><p class="lab">${k.name}</p><h1 style="font-size:clamp(40px,4.6vw,58px);margin:4px 0 12px">${esc(heading(s))}</h1>
+      <p class="stt">${dayName(s.key)}, ${time(s.start)} to ${time(s.end)}</p>${lines}${demo}<hr>${stateBlock(s, false)}</div><img src="assets/${k.img}" alt="${k.alt}"></div>`;
+  if (s.kind === 'dawn') h += `<section class="sec"><h2>The hour</h2><div class="hour" role="img" aria-label="Opening 5 minutes, Movement 20, Breath 10, Insight 15, Meditation 10">${hourBar()}</div><div class="parts">${hourParts()}</div></section>`;
+  if (st !== 'ended' && access(s).ok && s.kind !== 'dawn') h += `<section class="sec"><h2>Send a question</h2><p class="soft">${s.kind === 'sunday' ? 'The moderator puts the best questions to the speaker.' : 'The teacher answers some questions at the end.'}</p>
+    <form class="qform" id="qform" data-session="${s.id}"><label class="vh" for="q">Your question</label><textarea id="q" maxlength="400" placeholder="Your question"></textarea><button class="btn fill" type="submit">Send question</button></form></section>`;
+  if (s.kind === 'gita') h += `<section class="sec"><h2>The 21 days</h2>${d21(s.day)}</section>`;
+  return h;
+}
+function vExplore() {
+  const inc = M.paid ? 'In your membership' : M.trialOver ? 'Needs membership' : 'In your free trial';
+  const sun = M.paid ? 'In your membership' : M.trialOver ? 'Needs membership' : M.freeSunday ? 'Free Sunday used' : 'One free in your trial';
+  const cards = [
+    offer('ill-dawn.jpg', 'Illustration of two older people stretching as the sun rises', '6:30 am', inc, 'Dawn Practice', 'Monday to Saturday. An hour of movement, breath, an insight and meditation.', "See this week's sessions", 'f:dawn'),
+    offer('ill-sunday.jpg', 'Illustration of a circle of people seated on a rug', '8:00 am', sun, 'Sunday Circle', "Every Sunday. An hour with an expert on that week's question.", 'See the Sundays', 'f:sunday'),
+    gitaCard(''), journeyCard('')
+  ];
+  let h = head('Explore', 'Everything in Threshold', "What's in your plan, and what you can add.") + `<div class="cards four">${cards.join('')}</div>`;
+  if (!M.paid) h += `<div class="nudge"><div><h3>Membership</h3><p>Every Dawn Practice and every Sunday Circle, for ${price('subscription')} a month.</p></div><button class="btn fill" data-go="v:pay">Become a member</button></div>`;
+  return h;
+}
+function vGita() {
+  let h = back('explore', 'Explore') + `<div class="feat" style="margin-top:0"><div class="panel mz"><p class="lab">Intention, 8 to 28 March</p><h1 style="font-size:clamp(40px,4.6vw,58px);margin:4px 0 12px">The Gita in 21 days</h1>
+    <p>One text, one teacher, one cohort. Eighteen chapters and a life question a day, live each evening, with a pause day each Saturday.</p>
+    <ul class="facts"><li>Live at 7:00 pm, for about an hour</li><li>Raise your hand to speak with the teacher</li><li>Replay until midnight each day</li><li>Your Dawn Practice carries on alongside</li></ul><hr>
+    ${M.gita ? `<p class="stt">You're in. Your first session is on ${dayLong(fromKey(GITA_START, 12))}.</p><div class="acts"><button class="btn cream" data-go="f:gita">See your sessions</button></div>`
+      : `<div class="price" style="margin:0 0 6px">${price('gita-21')}</div><p class="fine">Paid once, by UPI or card.</p><div class="acts"><button class="btn cream" data-go="v:pay-gita">Join the 21 days</button></div>`}
+    </div><img src="assets/ill-intention.jpg" alt="Illustration of a figure at an arched window under stars"></div>
+    <p class="fine soft" style="margin-top:12px">Price, dates and the 7:00 pm hour are proposals, not final.</p>
+    <section class="sec"><h2>The 21 days</h2><p class="soft">One chapter a day. Open a day to see its session.</p>${d21(0)}</section>`;
+  if (!M.journey) h += `<div class="nudge"><div><h3>The 21 days end in a place</h3><p>Journey to Vrindavan for Janmashtami, with Deorhi. Members book first.</p></div><button class="btn fill" data-go="v:o-journey">See the journey</button></div>`;
+  return h;
+}
+function vJourney() {
+  let h = back('explore', 'Explore') + `<div class="feat" style="margin-top:0"><div class="panel mz"><p class="lab">Journey</p><h1 style="font-size:clamp(40px,4.6vw,58px);margin:4px 0 12px">Vrindavan, for Janmashtami</h1>
+    <p>Practice in the places it comes from. A few days in Vrindavan with Deorhi, around Janmashtami, to close The Gita in 21 days.</p>
+    <ul class="facts"><li>Dates and full price to be announced</li><li>Members book before public booking opens</li><li>Paired with The Gita in 21 days</li></ul><hr>
+    ${M.journey ? `<p class="stt">Your place is reserved. We'll send the dates and full price on WhatsApp before anyone else.</p>`
+      : `<p class="stt">Reserve with a booking amount of ${price('journey-vrindavan')}, which counts towards the full price.</p><div class="acts"><button class="btn cream" data-go="v:pay-journey">Reserve my place</button></div>`}
+    </div><img src="assets/journey-vrindavan.jpg" alt="Decorated deities in a temple in Vrindavan"></div>`;
+  if (!M.gita) h += `<div class="nudge"><div><h3>Begin with the 21 days</h3><p>The Gita in 21 days, live each evening from 8 to 28 March. ${price('gita-21')}, paid once.</p></div><button class="btn fill" data-go="v:o-gita">See the 21 days</button></div>`;
+  return h;
+}
+
+// ---------- checkout (simulated: no money moves) ----------
+const PAY = {kind: 'sub', method: 'app', app: 'Google Pay', vpa: '', stage: 'form', receipt: null, err: ''};
+const UNLOCKS = {
+  subscription: ['Every Dawn Practice, Monday to Saturday', 'Every Sunday Circle', 'Your streak carries on'],
+  'gita-21': ['21 evenings of the Gita, 8 to 28 March', 'Live with the teacher, with replays until midnight', 'Your Dawn Practice carries on alongside'],
+  'journey-vrindavan': ['A place held for you on the journey', 'Dates and the full price on WhatsApp before anyone else']
+};
+function summary(kind) {
+  const p = PRODUCT[kind], amt = ME.prices[p.id];
+  const lines = {
+    sub: [['Includes', 'Dawn Practice and Sunday Circle'], ['Renews', 'Every month; stop any time'], ['Starts', M.paid ? `After ${dayLong(fromKey(ME.membership.paidUntil, 12))}` : 'Today']],
+    gita: [['Dates', '8 to 28 March, 7:00 pm'], ['Format', 'Live, with replays until midnight']],
+    journey: [['Dates', 'Around Janmashtami, to be announced'], ['This payment', 'Booking amount, counts towards the full price']]
+  }[kind];
+  return `<aside class="osum"><p class="lab">Your order</p><h3>${p.name}</h3>${lines.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}
+    <div class="kv tot"><span>To pay now</span><b>${rupees(amt)}</b></div><p class="fine soft">Sample price, not final.</p></aside>`;
+}
+function vPay(kind) {
+  if (PAY.kind !== kind) Object.assign(PAY, {kind, stage: 'form', err: ''});
+  const p = PRODUCT[kind], amt = rupees(ME.prices[p.id]);
+  const backTo = {sub: 'home', gita: 'o-gita', journey: 'o-journey'}[kind];
+  const title = {sub: M.trialOver ? 'Your 14 free days have ended' : M.paid ? 'Extend your membership' : 'Become a member', gita: 'Join The Gita in 21 days', journey: 'Reserve your place'}[kind];
+  if (PAY.stage === 'processing') {
+    const wait = PAY.method === 'card' ? 'Completing your card payment…' : PAY.method === 'app' ? `Approve the request in ${esc(PAY.app)}…` : `Approve the request sent to ${esc(PAY.vpa)}…`;
+    return `<div class="box pay"><p class="lab">Paying ${amt}</p><h1 style="font-size:clamp(40px,4.6vw,56px);margin-bottom:16px">${wait}</h1><div class="wait" role="progressbar" aria-label="Waiting for the payment"><i></i></div><p class="soft">Keep this page open. It takes a few seconds.</p></div>`;
+  }
+  const opt = (v, label, body) => `<label class="pm ${PAY.method === v ? 'on' : ''}"><input type="radio" name="pm" value="${v}" ${PAY.method === v ? 'checked' : ''}><span><b>${label}</b>${PAY.method === v ? body : ''}</span></label>`;
+  const apps = ['Google Pay', 'PhonePe', 'Paytm', 'BHIM'].map(a => `<button type="button" class="app" data-app="${a}" aria-pressed="${PAY.app === a}">${a}</button>`).join('');
+  return `<div class="pay2">${back(backTo, 'Back')}<p class="lab">${p.short}</p><h1 style="font-size:clamp(42px,5.2vw,64px);margin-bottom:24px">${title}</h1>
+    <div class="paygrid"><form id="payForm" novalidate><fieldset><legend class="lab">Pay with</legend>
+      ${opt('app', 'A UPI app', `<span class="apps" role="group" aria-label="UPI app">${apps}</span><span class="fine soft">On a phone, this opens the app to approve.</span>`)}
+      ${opt('vpa', 'A UPI ID', `<input id="vpa" type="text" inputmode="email" autocomplete="off" placeholder="yourname@bank" value="${esc(PAY.vpa)}" aria-label="UPI ID"><span class="fine soft">We send a request to your UPI app.</span>`)}
+      ${opt('card', 'Debit or credit card', `<span class="fine soft">You enter your card on our payment partner's secure page. Threshold never sees your card number.</span>`)}
+      </fieldset><div class="err" id="payErr" role="alert">${esc(PAY.err)}</div>
+      <div class="row"><button class="btn fill" type="submit">Pay ${amt}</button><a class="linkish" href="#${backTo}">Not now</a></div>
+      <p class="fine soft">Demo checkout: no money moves and no card details are collected.</p></form>
+    ${summary(kind)}</div></div>`;
+}
+function vPaid() {
+  const r = PAY.receipt;
+  if (!r) return head('Payment', 'No payment yet') + `<div class="acts"><a class="btn" href="#home">Go to your home</a></div>`;
+  const p = Object.values(PRODUCT).find(x => x.id === r.product);
+  const next = {subscription: ['Go to your home', 'home'], 'gita-21': ['See your 21 days', 'o-gita'], 'journey-vrindavan': ['Back to the journey', 'o-journey']}[r.product];
+  const kv = (k, v) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+  return `<div class="box pay"><p class="lab">Payment received</p><h1 style="font-size:clamp(42px,5.2vw,64px);margin-bottom:16px">Thank you, ${esc(name())}</h1>
+    <p>${r.product === 'subscription' ? `You're a member until ${dayLong(fromKey(ME.membership.paidUntil, 12))}.` : r.product === 'gita-21' ? "You're in The Gita in 21 days." : 'Your place on the journey is held.'} A receipt is on its way on WhatsApp.</p>
+    <div class="planbox">${kv('Paid for', p.name)}${kv('Amount', rupees(r.amount))}${kv('Paid with', r.method === 'card' ? 'Card' : 'UPI')}${kv('Reference', esc(r.reference))}${kv('Date', fStamp.format(Date.parse(r.at)))}</div>
+    <h3>Now open to you</h3><ul class="facts dark">${UNLOCKS[r.product].map(x => `<li>${x}</li>`).join('')}</ul>
+    <div class="row"><a class="btn fill" href="#${next[1]}">${next[0]}</a></div></div>`;
+}
+async function pay() {
+  const kind = PAY.kind;
+  if (PAY.method === 'vpa' && !/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(PAY.vpa)) { PAY.err = 'Enter a UPI ID like yourname@bank.'; render(); return; }
+  PAY.err = ''; PAY.stage = 'processing'; render();
+  try {
+    const [res] = await Promise.all([api('/pay', {product: PRODUCT[kind].id, method: PAY.method === 'card' ? 'card' : 'upi'}), new Promise(r => setTimeout(r, 2200))]);
+    PAY.receipt = res.receipt; PAY.stage = 'form';
+    await load();
+    go('paid');
+  } catch (e) {
+    if (e.handled) return;
+    PAY.stage = 'form'; PAY.err = say(e); render();
+  }
+}
+
+function vProfile() {
+  const kv = (k, v) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+  const left = M.daysLeft;
+  const plan = M.paid ? kv('Plan', 'Member') + kv('Includes', 'Dawn Practice and Sunday Circle') + kv('Paid until', dayLong(fromKey(ME.membership.paidUntil, 12))) + `<div class="acts" style="margin-top:14px"><button class="btn" data-go="v:pay">Extend by a month</button></div>`
+    : !M.trialOver ? kv('Plan', 'Free trial') + kv('Day', `${M.day} of 14`) + kv('Free days left', `${left}, including today`) + kv('Last free day', dayLong(fromKey(M.lastFree, 12))) + `<div class="acts" style="margin-top:14px"><button class="btn fill" data-go="v:pay">Become a member</button></div>`
+    : kv('Plan', 'Free trial ended') + `<div class="acts" style="margin-top:14px"><button class="btn fill" data-go="v:pay">Become a member</button></div>`;
+  const sw = (id, label, on) => `<label class="sw"><span>${label}</span><input type="checkbox" role="switch" id="rem-${id}" ${on ? 'checked' : ''}></label>`;
+  const passes = Object.entries(ME.airmeet);
+  const passName = {dawn: 'Dawn Practice', sunday: 'Sunday Circle', 'gita-21': 'The Gita in 21 days'};
+  return head('Your profile', esc(name())) + blockedNote() + `<div class="pgrid">
+    <div class="pcell"><h3>Your details</h3><label for="pname" class="fine soft">Name</label><div class="pname"><input id="pname" value="${esc(ME.member.name || '')}" placeholder="Your first name" autocomplete="given-name"><button class="btn" id="saveName">Save</button></div>${kv('Mobile', esc(ME.member.phone))}</div>
+    <div class="pcell"><h3>Your plan</h3>${plan}</div>
+    <div class="pcell"><h3>Your practice</h3>${kv('Streak', `${plural(M.streak, 'morning')} in a row`)}${kv('This week', `${weekCount()} of 6 mornings`)}${kv('Mornings in all', ME.mornings)}<div class="dots" role="img" aria-label="This week">${weekDots()}</div></div>
+    <div class="pcell"><h3>Added to your practice</h3>${kv('The Gita in 21 days', M.gita ? "You're in" : '<a href="#o-gita">Not joined</a>')}${kv('Journey to Vrindavan', M.journey ? 'Place reserved' : '<a href="#o-journey">Not reserved</a>')}${M.paid ? '' : kv('Free Sunday', M.freeSunday ? 'Used' : 'Not used yet')}</div>
+    <div class="pcell"><h3>Reminders on WhatsApp</h3>${sw('dawn', 'Dawn Practice, 15 minutes before', ME.reminders.dawn)}${sw('sunday', 'Sunday Circle, the evening before', ME.reminders.sunday)}${M.gita ? sw('gita-21', 'The Gita in 21 days, an hour before', ME.reminders['gita-21']) : ''}</div>
+    <div class="pcell"><h3>Signed in</h3>${kv('This phone', 'Signed in now')}<p class="fine soft" style="margin-top:10px">You can watch on one phone or computer at a time. Signing in on another signs this one out.</p>
+      <h3 style="margin-top:22px;font-size:22px">Your Airmeet passes</h3>${passes.length ? passes.map(([o, v]) => kv(passName[o] || o, esc(v.attendee) + (v.blocked ? ', paused' : ''))).join('') : '<p class="fine soft">You get your own pass the first time you enter a session.</p>'}
+      <div class="acts" style="margin-top:14px"><button class="btn" data-go="signout">Sign out</button></div></div>
+  </div>`;
+}
+
+function render() {
+  if (!signedIn || !ME) return;
+  marks = [];
+  const v = view;
+  $('mview').innerHTML = v === 'sessions' ? vSessions() : v === 'explore' ? vExplore() : v === 'profile' ? vProfile() : v === 'o-gita' ? vGita() : v === 'o-journey' ? vJourney()
+    : v === 'pay' ? vPay('sub') : v === 'pay-gita' ? vPay('gita') : v === 'pay-journey' ? vPay('journey') : v === 'paid' ? vPaid() : v.startsWith('s-') ? vSession(v.slice(2)) : vHome();
+  nextMark = marks.length ? Math.min(...marks) : Infinity;
+  const tab = v.startsWith('s-') ? 'sessions' : v.startsWith('o-') ? 'explore' : v.startsWith('pay') || v === 'paid' ? '' : v;
+  document.querySelectorAll('#mnav a').forEach(a => a.dataset.v === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+
+// ---------- routing ----------
+const MEMBER = /^(home|sessions|explore|profile|o-gita|o-journey|pay|pay-gita|pay-journey|paid|s-(demo-)?(dawn|sunday|gita)-\d{8}(-\d{4})?)$/;
+function show() {
+  const v = location.hash.slice(1);
+  document.body.classList.toggle('signed', signedIn);
+  $('footSign').textContent = signedIn ? 'Your Threshold' : 'Sign in';
+  const inMember = signedIn && (v === '' || MEMBER.test(v));
+  document.body.classList.toggle('in-member', inMember);
+  if (inMember) { const was = view; view = v || 'home'; render(); if (was !== view) window.scrollTo(0, 0); }
+}
+function go(v) { if (location.hash !== '#' + v) location.hash = v; else show(); window.scrollTo(0, 0); }
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 4200); }
+function handoff(label, link, attendee) {
+  $('handoffPanel').innerHTML = `<p class="lab">Opening in a new tab</p><h2 id="handoffTitle">${label} is opening in Airmeet</h2>
+    <p>Airmeet is where the practice plays. When you finish, come back to this page.</p>
+    <p class="fine soft">This link is yours alone and works only while you are a member. Demo: Airmeet shows you as ${esc(attendee)}, one of the test attendees in our Airmeet trial.</p>
+    <div class="row"><a class="btn fill" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open it again</a><button class="linkish" data-go="closeHandoff">Back to Threshold</button></div>`;
+  openSheet('handoff');
+}
+function startSignin(newMember) { UI.newMember = newMember; UI.step = 'phone'; UI.notice = ''; renderSignin(); openSheet('signin'); }
+const cleanPhone = v => v.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+const NOT_ENTERED = {not_open_yet: 'The waiting room is not open yet.', ended: 'This session has ended.', no_link_left: 'All Airmeet passes for this session are taken. The team has been told.', blocked: 'Your access is paused. Message the Threshold team on WhatsApp.'};
+
+async function enter(btn) {
+  const s = CACHE.get(btn.dataset.enter);
+  // Open the tab now, while the click still counts, then point it at the member's link.
+  const w = window.open('', '_blank');
+  busy(btn, 'Checking your pass…');
+  try {
+    const r = await api('/enter', {sessionId: s.id});
+    if (!r.allowed) { if (w) w.close(); toast(NOT_ENTERED[r.reason] || access({acc: r}).why || 'You cannot enter this session.'); await load(); render(); return; }
+    if (w) { try { w.opener = null; } catch (e) {} w.location.href = r.url; }
+    handoff(KIND[s.kind].name, r.url, r.attendee);
+    load().then(render, () => {});
+  } catch (e) {
+    if (w) w.close();
+    if (!e.handled) toast(say(e));
+  } finally { unbusy(btn); }
+}
+
+// ---------- events ----------
+document.addEventListener('click', async e => {
+  const g = e.target.closest('[data-go]');
+  if (g) {
+    e.preventDefault();
+    const a = g.dataset.go;
+    if (a.startsWith('v:')) go(a.slice(2));
+    else if (a.startsWith('f:')) { UI.filter = a.slice(2); go('sessions'); }
+    else if (a === 'signin' || a === 'start') { if (signedIn) return go('home'); startSignin(a === 'start'); }
+    else if (a === 'close') closeSheet('signin');
+    else if (a === 'closeHandoff') { closeSheet('handoff'); render(); }
+    else if (a === 'signout') { api('/signout', {}).catch(() => {}); keepToken(null); signedIn = false; ME = null; LIST = []; GITA_LIST = null; CACHE.clear(); history.replaceState(null, '', location.pathname); show(); window.scrollTo(0, 0); }
+    else if (a === 'landing') { if (signedIn) go('home'); else { history.replaceState(null, '', location.pathname); show(); window.scrollTo(0, 0); } }
+    return;
+  }
+  const b = e.target.closest('button, a');
+  if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  const fail = err => { if (!err.handled && $('signErr')) $('signErr').textContent = say(err); };
+  if (b.id === 'sendCode' || b.id === 'resend') {
+    const d = b.id === 'resend' ? UI.phone : cleanPhone($('phone').value);
+    if (!/^[6-9]\d{9}$/.test(d)) { $('signErr').textContent = SAY.invalid_phone; return; }
+    busy(b, 'Sending…');
+    try { const r = await api('/otp/start', {phone: d}); UI.phone = d; UI.demoCode = r.demoCode || ''; UI.step = 'code'; renderSignin(); if (b.id === 'resend') toast('New code sent.'); }
+    catch (err) { unbusy(b); fail(err); }
+  } else if (b.id === 'changeNum') { UI.step = 'phone'; renderSignin(); }
+  else if (b.id === 'skipSignin') {
+    busy(b, 'Signing in…');
+    try { await signedInWith(await api('/demo/skip', {})); } catch (err) { unbusy(b); fail(err); }
+  } else if (b.id === 'verify') {
+    const c = $('code').value.replace(/\D/g, '');
+    if (c.length !== 6) { $('signErr').textContent = 'The code has six digits.'; return; }
+    busy(b, 'Checking…');
+    try { await signedInWith(await api('/otp/verify', {phone: UI.phone, code: c})); } catch (err) { unbusy(b); fail(err); }
+  } else if (b.id === 'saveProfile') {
+    const n = $('name').value.trim();
+    if (!n) { $('signErr').textContent = SAY.name_required; return; }
+    busy(b, 'Saving…');
+    try { await api('/profile', {name: n}); await load(); closeSheet('signin'); go('home'); } catch (err) { unbusy(b); fail(err); }
+  } else if (b.dataset.filter) { UI.filter = b.dataset.filter; view === 'sessions' ? render() : go('sessions'); }
+  else if (b.dataset.remind) {
+    const off = b.dataset.remind, on = !ME.reminders[off];
+    busy(b, 'Saving…');
+    try { await api('/reminders', {offering: off, enabled: on}); ME.reminders[off] = on; toast(on ? "We'll message you on WhatsApp before each one." : 'WhatsApp reminders are off.'); render(); }
+    catch (err) { unbusy(b); if (!err.handled) toast(say(err)); }
+  } else if (b.dataset.enter) enter(b);
+  else if (b.dataset.app) { PAY.app = b.dataset.app; render(); }
+  else if (b.dataset.toast) toast(b.dataset.toast);
+  else if (b.id === 'saveName') {
+    const n = $('pname').value.trim();
+    if (!n) { toast(SAY.name_required); return; }
+    busy(b, 'Saving…');
+    try { await api('/profile', {name: n}); ME.member.name = n.slice(0, 40); render(); toast('Saved.'); } catch (err) { unbusy(b); if (!err.handled) toast(say(err)); }
+  }
+});
+document.addEventListener('change', async e => {
+  const m = /^rem-([\w-]+)$/.exec(e.target.id || '');
+  if (m) {
+    try { await api('/reminders', {offering: m[1], enabled: e.target.checked}); ME.reminders[m[1]] = e.target.checked; toast('Saved.'); }
+    catch (err) { e.target.checked = !e.target.checked; if (!err.handled) toast(say(err)); }
+  }
+  if (e.target.name === 'pm') { PAY.method = e.target.value; PAY.err = ''; render(); const f = $('vpa'); if (f && PAY.method === 'vpa') f.focus(); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'vpa') PAY.vpa = e.target.value.trim(); });
+document.addEventListener('submit', async e => {
+  if (e.target.id === 'qform') {
+    e.preventDefault();
+    const text = $('q').value.trim();
+    if (!text) { toast('Write your question first.'); return; }
+    try { await api('/questions', {sessionId: e.target.dataset.session, text}); $('q').value = ''; toast('Question sent. It goes to the moderator.'); }
+    catch (err) { if (!err.handled) toast(say(err)); }
+  } else if (e.target.id === 'payForm') { e.preventDefault(); pay(); }
+  else if (e.target.id === 'footForm') {
+    e.preventDefault();
+    const d = cleanPhone($('footPhone').value);
+    if (!/^[6-9]\d{9}$/.test(d)) { $('footErr').textContent = SAY.invalid_phone; return; }
+    $('footErr').textContent = '';
+    try { const r = await api('/otp/start', {phone: d}); $('footPhone').value = ''; UI.phone = d; UI.demoCode = r.demoCode || ''; UI.newMember = true; UI.notice = ''; UI.step = 'code'; renderSignin(); openSheet('signin'); }
+    catch (err) { $('footErr').textContent = say(err); }
+  }
+});
+document.querySelectorAll('.sheet').forEach(s => s.addEventListener('click', e => { if (e.target === s) s.classList.remove('open'); }));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open'));
+  if (e.key === 'Enter' && e.target.id === 'phone') $('sendCode').click();
+  if (e.key === 'Enter' && e.target.id === 'code') $('verify').click();
+  if (e.key === 'Enter' && e.target.id === 'name') $('saveProfile').click();
+});
+addEventListener('hashchange', show);
+
+// Countdowns tick every second; the page redraws when a session changes state,
+// and checks in with the server every minute and whenever the tab comes back.
+setInterval(() => {
+  if (!document.body.classList.contains('in-member') || PAY.stage === 'processing') return;
+  const t = now();
+  if (t >= nextMark) return render();
+  document.querySelectorAll('[data-cd]').forEach(el => { el.innerHTML = cdInner(+el.dataset.cd - t); });
+  document.querySelectorAll('[data-rel]').forEach(el => { el.textContent = rel(+el.dataset.rel - t); });
+}, 1000);
+setInterval(() => { if (document.visibilityState === 'visible' && PAY.stage !== 'processing' && !document.activeElement?.matches('input, textarea')) refresh(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+
+(async function start() {
+  if (!API) { document.body.insertAdjacentHTML('afterbegin', '<p class="callout" style="margin:0">This page has no backend address. Set it in config.js.</p>'); }
+  if (TOKEN) {
+    try { await load(); } catch (e) { if (!e.handled) { keepToken(TOKEN); toast(say(e)); } }
+  }
+  show();
+})();
+}
+
+</script>
+</body>
+</html>
