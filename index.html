@@ -384,7 +384,7 @@ body.signed .fsign{display:none}
       <div><h3>Help</h3><a href="#faq">Questions</a><button data-go="signin" id="footSign">Sign in</button></div>
     </nav>
   </div>
-  <div class="fbot"><span>Deorhi™ by The Times of India</span><span>Demo site for review: payments and text messages are simulated</span></div>
+  <div class="fbot"><span>Deorhi™ by The Times of India</span><span>Demo site for review: payments and text messages are simulated. <button id="protoShow">Prototype controls</button></span></div>
 </div></footer>
 
 <style>
@@ -409,6 +409,24 @@ body.signed .fsign{display:none}
 .wa svg{width:26px;height:26px}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:60;background:#3A0E00;color:#F5E1BE;border:1px solid rgba(245,225,190,.4);padding:14px 20px;font-size:16px;display:none;max-width:calc(100vw - 32px)}
 .toast.show{display:block}
+.proto-btn{position:fixed;left:16px;bottom:20px;z-index:40;font:400 15px var(--sans);min-height:46px;padding:0 16px;border:1px solid rgba(245,225,190,.6);background:#3A0E00;color:#F5E1BE;cursor:pointer}
+.proto{position:fixed;left:16px;bottom:76px;z-index:45;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 100px);overflow:auto;background:#3A0E00;color:#F5E1BE;border:1px solid rgba(245,225,190,.4);padding:20px;font-size:15px;display:none}
+.proto.open{display:block}
+.proto h3{font-size:24px;margin-bottom:6px}
+.proto label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0;min-height:34px}
+.proto select{font:inherit;min-height:40px;padding:0 8px;background:#F5E1BE;color:#3A0E00;border:0;border-radius:0;max-width:100%}
+.proto input[type=checkbox]{width:18px;height:18px;accent-color:#E6C2A2}
+.proto p{color:#E6C2A2;margin-top:12px}.proto code{font-size:13px;overflow-wrap:anywhere;color:#F5E1BE}
+.proto .btn{min-height:44px;margin-top:8px}
+.proto-btn.shifted{background:#F5E1BE;color:#3A0E00;border-color:#3A0E00}
+.proto fieldset{border:0;padding:0;margin:14px 0 0}.proto legend{padding:0;color:#E6C2A2}
+.proto fieldset:disabled label,.proto fieldset:disabled button{opacity:.45;cursor:default}
+.proto .now{color:#F5E1BE;margin:0 0 4px}
+.proto label.sel{display:grid;gap:4px}.proto label.sel select{width:100%}
+.proto .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.proto .btns .btn{margin:0;font-size:15px;padding:8px 14px}
+.proto .linkish{font-size:15px}
+.fbot button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:420px){.proto-btn{font-size:14px;padding:0 12px}}
 .callout{border:1px solid var(--line);background:var(--tint);padding:14px 16px;font-size:16px;font-weight:400}
 .democode{border:1px dashed var(--line);padding:14px 16px;margin:18px 0 4px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;font-size:16px}
 .democode b{font:400 34px/1 var(--serif);letter-spacing:.08em;font-variant-numeric:tabular-nums}
@@ -434,6 +452,23 @@ body.signed .fsign{display:none}
 @media(max-width:860px){.paygrid{grid-template-columns:1fr}.osum{order:-1}}
 </style>
 <button class="wa" data-toast="On the live site this opens a WhatsApp chat with Threshold." aria-label="Chat with Threshold on WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></button>
+<button class="proto-btn" id="protoBtn" aria-expanded="false" aria-controls="proto" hidden>Prototype controls</button>
+<div class="proto" id="proto" role="region" aria-label="Prototype controls">
+  <h3>Prototype controls</h3>
+  <p class="now" id="pNow" style="margin-top:0"></p>
+  <label class="sel">Demo time <select id="pClock"></select></label>
+  <fieldset id="pMember"><legend id="pWho"></legend>
+    <label>Trial day <select id="pDay"></select></label>
+    <label><input type="checkbox" id="pPaid"> Paid member</label>
+    <label><input type="checkbox" id="pSunday"> Free Sunday already used</label>
+    <label><input type="checkbox" id="pGita"> Bought The Gita in 21 days</label>
+    <label><input type="checkbox" id="pJourney"> Reserved the journey</label>
+    <div class="btns"><button class="btn" id="pElse">Sign in on another phone</button><button class="btn" id="pReset">Reset this member</button></div>
+  </fieldset>
+  <div class="btns" id="pSkipRow"><button class="btn" id="pSkip">Skip sign-in as Asha</button></div>
+  <p>These change the real member record. Demo time affects only this browser; Airmeet itself stays on real time.</p>
+  <button class="linkish" id="pHide">Hide these controls</button>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <script src="config.js"></script>
 <script>
@@ -456,7 +491,10 @@ const time = t => fTime.format(t);
 const dayLong = t => fDay.format(t);
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const rupees = n => '₹' + Number(n || 0).toLocaleString('en-IN');
-let offset = 0;  // server clock minus this device's clock
+// Demo time: how far the prototype controls have shifted the clock, in this browser.
+let DEMO = {id: 'real', shift: 0, label: ''};
+try { DEMO = Object.assign(DEMO, JSON.parse(localStorage.getItem('threshold.demoClock') || '{}')); } catch (e) {}
+let offset = DEMO.shift;  // server clock (with any demo shift) minus this device's clock
 const now = () => Date.now() + offset;
 const todayKey = () => keyOf(now());
 
@@ -491,7 +529,7 @@ function keepToken(t) { TOKEN = t; try { t ? localStorage.setItem('threshold.ses
 async function api(path, body) {
   let r;
   try {
-    r = await fetch(API + path, {method: body ? 'POST' : 'GET', headers: Object.assign({'content-type': 'application/json'}, TOKEN ? {'x-session': TOKEN} : {}), body: body ? JSON.stringify(body) : undefined});
+    r = await fetch(API + path, {method: body ? 'POST' : 'GET', headers: Object.assign({'content-type': 'application/json'}, TOKEN ? {'x-session': TOKEN} : {}, DEMO.shift ? {'x-demo-clock': String(DEMO.shift)} : {}), body: body ? JSON.stringify(body) : undefined});
   } catch (e) { throw Object.assign(new Error('network'), {code: 'network'}); }
   let data = {};
   try { data = await r.json(); } catch (e) {}
@@ -902,6 +940,7 @@ function vProfile() {
 }
 
 function render() {
+  syncControls();
   if (!signedIn || !ME) return;
   marks = [];
   const v = view;
@@ -917,6 +956,7 @@ const MEMBER = /^(home|sessions|explore|profile|o-gita|o-journey|pay|pay-gita|pa
 function show() {
   const v = location.hash.slice(1);
   document.body.classList.toggle('signed', signedIn);
+  syncControls();
   $('footSign').textContent = signedIn ? 'Your Threshold' : 'Sign in';
   const inMember = signedIn && (v === '' || MEMBER.test(v));
   document.body.classList.toggle('in-member', inMember);
@@ -1052,6 +1092,72 @@ setInterval(() => {
 }, 1000);
 setInterval(() => { if (document.visibilityState === 'visible' && PAY.stage !== 'processing' && !document.activeElement?.matches('input, textarea')) refresh(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+
+// ---------- prototype controls (demo sites only; see config.js) ----------
+const CONTROLS = window.THRESHOLD_DEMO === true;
+const clockLabel = t => `${fShort.format(t)}, ${time(t)}`;
+function presets() {
+  const real = Date.now() + offset - DEMO.shift, k0 = keyOf(real);
+  const day = (ok, h, mi) => { for (let i = 0; i < 9; i++) { const k = addDays(k0, i); if (ok(new Date(fromKey(k, 12) + IST).getUTCDay()) && fromKey(k, h, mi) > real) return k; } };
+  const dawn = day(w => w !== 0, 6, 5), sun = day(w => w === 0, 7, 55);
+  const list = [
+    ['dawn-soon', 'Dawn Practice, before it opens', fromKey(dawn, 6, 5)], ['dawn-open', 'Dawn Practice, waiting room', fromKey(dawn, 6, 20)],
+    ['dawn-live', 'Dawn Practice, live', fromKey(dawn, 6, 42)], ['dawn-replay', 'Dawn Practice, replay', fromKey(dawn, 7, 50)],
+    ['afternoon', 'Between sessions', fromKey(dawn, 14, 0)], ['sunday-eve', 'Saturday evening', fromKey(addDays(sun, -1), 21, 0)],
+    ['sunday-open', 'Sunday Circle, waiting room', fromKey(sun, 7, 55)], ['gita-open', 'First Gita evening, waiting room', fromKey(GITA_START, 18, 50)]
+  ];
+  for (const s of CACHE.values()) if (s.demo && s.start > real) list.unshift([`${s.id}-open`, `${s.title}, waiting room`, s.start - 5 * 6e4], [`${s.id}-live`, `${s.title}, live`, s.start + 5 * 6e4]);
+  return list.filter(p => p[2] > real);
+}
+function syncControls() {
+  if (!CONTROLS) return;
+  let hidden = false; try { hidden = localStorage.getItem('threshold.controls') === 'off'; } catch (e) {}
+  const off = hidden || (ME && !ME.demoMode);
+  $('protoBtn').hidden = off;
+  if (off) $('proto').classList.remove('open');
+  $('protoBtn').classList.toggle('shifted', !!DEMO.shift);
+  $('protoBtn').textContent = DEMO.shift ? 'Prototype controls: demo time on' : 'Prototype controls';
+  if (!$('proto').classList.contains('open')) return;
+  $('pNow').textContent = `This page thinks it is ${clockLabel(now())}.`;
+  const list = presets();
+  if (DEMO.shift && !list.some(p => p[0] === DEMO.id)) list.unshift([DEMO.id, DEMO.label, null]);
+  const html = '<option value="real">Real time</option>' + list.map(p => `<option value="${esc(p[0])}">${esc(p[1])}${p[2] ? ` (${clockLabel(p[2])})` : ''}</option>`).join('');
+  if ($('pClock').dataset.html !== html) { $('pClock').innerHTML = html; $('pClock').dataset.html = html; }
+  $('pClock').value = DEMO.shift ? DEMO.id : 'real';
+  $('pMember').disabled = !signedIn; $('pSkipRow').hidden = signedIn;
+  $('pWho').textContent = signedIn ? `Situation for ${name()}` : 'Sign in to change a member';
+  if (!signedIn) return;
+  $('pDay').value = String(Math.min(16, Math.max(1, M.day)));
+  $('pPaid').checked = M.paid; $('pSunday').checked = M.freeSunday; $('pGita').checked = M.gita; $('pJourney').checked = M.journey;
+}
+async function setSituation(body) {
+  $('pMember').disabled = true;
+  try { if (body) await api('/demo/state', body); GITA_LIST = null; CACHE.clear(); await load(); render(); }
+  catch (e) { if (!e.handled) toast(say(e)); }
+  syncControls();
+}
+async function setClock(id) {
+  const p = presets().find(x => x[0] === id), before = todayKey();
+  const keep = signedIn && {trialDay: Math.min(16, Math.max(1, M.day)), paid: M.paid, freeSunday: M.freeSunday, gita: M.gita, journey: M.journey, streak: M.streak};
+  const real = offset - DEMO.shift, shift = p ? Math.round(p[2] - Date.now() - real) : 0;
+  DEMO = p ? {id, shift, label: p[1]} : {id: 'real', shift: 0, label: ''};
+  offset = real + shift;
+  try { shift ? localStorage.setItem('threshold.demoClock', JSON.stringify(DEMO)) : localStorage.removeItem('threshold.demoClock'); } catch (e) {}
+  // Moving to another day keeps the member's situation: same trial day, streak and purchases.
+  if (signedIn) await setSituation(todayKey() !== before ? keep : null); else show();
+}
+if (CONTROLS) {
+  $('pDay').innerHTML = Array.from({length: 16}, (_, i) => `<option value="${i + 1}">Day ${i + 1}${i + 1 > 14 ? ' (trial over)' : ''}</option>`).join('');
+  $('protoBtn').addEventListener('click', () => { const open = $('proto').classList.toggle('open'); $('protoBtn').setAttribute('aria-expanded', String(open)); syncControls(); });
+  $('protoShow').addEventListener('click', () => { try { localStorage.removeItem('threshold.controls'); } catch (e) {} $('proto').classList.add('open'); $('protoBtn').setAttribute('aria-expanded', 'true'); syncControls(); });
+  $('pHide').addEventListener('click', () => { try { localStorage.setItem('threshold.controls', 'off'); } catch (e) {} $('protoBtn').setAttribute('aria-expanded', 'false'); syncControls(); toast('Controls hidden. The link at the foot of the page brings them back.'); });
+  $('pClock').addEventListener('change', e => setClock(e.target.value));
+  $('pDay').addEventListener('change', e => setSituation({trialDay: +e.target.value}));
+  for (const [id, key] of [['pPaid', 'paid'], ['pSunday', 'freeSunday'], ['pGita', 'gita'], ['pJourney', 'journey']]) $(id).addEventListener('change', e => setSituation({[key]: e.target.checked}));
+  $('pSkip').addEventListener('click', async () => { try { await signedInWith(await api('/demo/skip', {})); } catch (e) { toast(say(e)); } });
+  $('pElse').addEventListener('click', async () => { try { await api('/demo/state', {otherPhone: true}); $('proto').classList.remove('open'); await refresh(); } catch (e) { if (!e.handled) toast(say(e)); } });
+  $('pReset').addEventListener('click', async () => { DEMO.shift && await setClock('real'); await setSituation({reset: true}); go('home'); toast('Reset: day 3 of the trial, nothing bought.'); });
+} else $('protoShow').hidden = true;
 
 (async function start() {
   if (!API) { document.body.insertAdjacentHTML('afterbegin', '<p class="callout" style="margin:0">This page has no backend address. Set it in config.js.</p>'); }

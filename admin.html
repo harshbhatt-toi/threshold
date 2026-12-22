@@ -132,9 +132,11 @@ try { KEY = sessionStorage.getItem('threshold.admin') || ''; } catch (e) {}
 let D = null, offset = 0, editingDemo = false, demoRows = [];
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3600); }
+// Follows the demo time set with the prototype controls on the member site, in this browser.
+function demoShift() { try { return JSON.parse(localStorage.getItem('threshold.demoClock') || '{}').shift || 0; } catch (e) { return 0; } }
 async function api(path, body) {
   let r;
-  try { r = await fetch(API + path, {method: body ? 'POST' : 'GET', headers: {'content-type': 'application/json', 'x-admin-key': KEY}, body: body ? JSON.stringify(body) : undefined}); }
+  try { r = await fetch(API + path, {method: body ? 'POST' : 'GET', headers: Object.assign({'content-type': 'application/json', 'x-admin-key': KEY}, demoShift() ? {'x-demo-clock': String(demoShift())} : {}), body: body ? JSON.stringify(body) : undefined}); }
   catch (e) { throw Object.assign(new Error('network'), {code: 'network'}); }
   let data = {}; try { data = await r.json(); } catch (e) {}
   if (r.status === 403 && data.error === 'not_admin') { lock('That key is not right.'); throw Object.assign(new Error('not_admin'), {code: 'not_admin', handled: true}); }
@@ -291,7 +293,7 @@ document.addEventListener('click', async e => {
     b.removeAttribute('aria-disabled'); document.activeElement?.blur(); await refresh(true);
   }
 });
-setInterval(() => { $('clock').textContent = fFull.format(Date.now() + offset) + ', India time'; }, 1000);
+setInterval(() => { $('clock').textContent = fFull.format(Date.now() + offset) + ', India time' + (demoShift() ? ' (demo time)' : ''); }, 1000);
 setInterval(() => { if (KEY && document.visibilityState === 'visible') refresh(false); }, 10000);
 if (KEY) refresh(true); else lock('');
 }

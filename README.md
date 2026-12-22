@@ -34,6 +34,12 @@ Airmeet trusts its links, not our sign-in, so the per-member link is what keeps 
 
 Open `/admin` on the site and enter the admin key. From there you can change any member's situation (trial day, paid, free Sunday used, Gita bought, paused, streak), add demo sessions, run the nightly check, and reset the demo data. Changes reach the member's page within a minute, or at once when they switch back to its tab.
 
+## Prototype controls
+
+The button at the bottom left of the member site puts the signed-in member in any situation: trial day, paid, free Sunday used, Gita bought, journey reserved, signed in on another phone. It can also shift the clock, so a session's countdown, waiting room, live and replay states can be shown at any hour. Changes go through the backend (`/demo/state`, and the `x-demo-clock` header) and work only while `demo_mode` is on in the settings table. Demo time applies to one browser; Airmeet stays on real time. "Hide these controls" removes the button, and the link in the footer brings it back.
+
+Before real members use the site, set `demo_mode` to `false` in the settings table and `THRESHOLD_DEMO` to `false` in `config.js`.
+
 ## Tests
 
 The timetable, access, streak and nudge rules are in `supabase/functions/api/logic.ts`:
