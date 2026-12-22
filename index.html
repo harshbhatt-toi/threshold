@@ -1151,6 +1151,10 @@ if (CONTROLS) {
   $('protoBtn').addEventListener('click', () => { const open = $('proto').classList.toggle('open'); $('protoBtn').setAttribute('aria-expanded', String(open)); syncControls(); });
   $('protoShow').addEventListener('click', () => { try { localStorage.removeItem('threshold.controls'); } catch (e) {} $('proto').classList.add('open'); $('protoBtn').setAttribute('aria-expanded', 'true'); syncControls(); });
   $('pHide').addEventListener('click', () => { try { localStorage.setItem('threshold.controls', 'off'); } catch (e) {} $('protoBtn').setAttribute('aria-expanded', 'false'); syncControls(); toast('Controls hidden. The link at the foot of the page brings them back.'); });
+  // Clicking the page, or pressing Escape, puts the panel away.
+  const away = () => { $('proto').classList.remove('open'); $('protoBtn').setAttribute('aria-expanded', 'false'); };
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('#proto, #protoBtn, #protoShow')) away(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') away(); });
   $('pClock').addEventListener('change', e => setClock(e.target.value));
   $('pDay').addEventListener('change', e => setSituation({trialDay: +e.target.value}));
   for (const [id, key] of [['pPaid', 'paid'], ['pSunday', 'freeSunday'], ['pGita', 'gita'], ['pJourney', 'journey']]) $(id).addEventListener('change', e => setSituation({[key]: e.target.checked}));
